@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,166
+And the riding?
+
+2
+00:00:01,116 --> 00:00:04,437
+That same picture, bobbing up and down on a sine wave.
+

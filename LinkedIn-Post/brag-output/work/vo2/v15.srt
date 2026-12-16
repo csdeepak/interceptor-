@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,803
+Zero video models.
+
+2
+00:00:01,753 --> 00:00:03,076
+Zero credits.
+
+3
+00:00:03,076 --> 00:00:07,341
+Just three hundred and sixty lines of C plus plus, written to fake a film.
+

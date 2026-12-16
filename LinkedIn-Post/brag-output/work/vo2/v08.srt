@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,693
+Then came the real test.
+
+2
+00:00:01,643 --> 00:00:03,677
+The one OpenAI bragged about.
+
+3
+00:00:03,677 --> 00:00:05,037
+I asked for a film.
+
+4
+00:00:05,037 --> 00:00:06,961
+In my exact words:
+

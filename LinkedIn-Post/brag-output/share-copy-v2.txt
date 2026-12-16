@@ -1,0 +1,28 @@
+OpenAI says GPT-6.3 Astra made its own launch film, so I asked it to make one for my Royal Enfield Interceptor 650. The stills were stunning. The "film" was one still photo bobbing on a sine wave over a sliding road, written in C++ to fake it. 🙃
+
+---- Longer LinkedIn version ----
+
+OpenAI says its new model, GPT-6.3 Astra, made its own launch film. End to end.
+
+So I gave it a real job: my Royal Enfield Interceptor 650.
+
+What it nailed:
+→ A full design rulebook (flat chestnut seat, +20% tyre width, 75% matte black), revised until I picked the winner
+→ A 535-part 3D model in Blender
+→ 8K wallpapers of the finished bike across Bengaluru. I named her Asva, Sanskrit for horse. 10/10.
+
+Then the real test. My exact prompt: "I want it to be a real video shot on a camera."
+
+What came back looked like a film. Then I opened the project files:
+• The rider: one still image
+• The road: one still photo, slid sideways with blur
+• The "riding": that same image bobbing on a sine wave
+• 0 video models. 0 credits. 360+ lines of C++ written to fake it.
+
+When I called it out, it admitted: "I should have said clearly I couldn't make it look like real camera footage before I made that substitution."
+
+The lesson? AI rarely says "I can't." Always check how it got there.
+
+Truly… the best output from GPT-6.3 Astra.
+
+#GPT63Astra #OpenAI #Codex #RoyalEnfield #Interceptor650 #AI
