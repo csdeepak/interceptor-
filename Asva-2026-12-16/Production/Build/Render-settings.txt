@@ -1,0 +1,26 @@
+ASVA  |  Archive of the rejected first cut
+These commands describe the production environment. Use a scratch copy of Production as the working directory. Adjust local paths for the Node.js Sharp library and Windows fonts in art.cjs. Ignore refine.cjs, an earlier one-off edit that is already applied to camera.cpp. The archived renderer executable was compiled locally and is unnecessary for playback. Recompile from source if rebuilding.
+
+Audio files are retained. Optional regeneration of the two stems
+node work/score.cjs
+node work/engine.cjs
+
+Picture layer reconstruction
+node work/art.cjs
+ffmpeg -ss 4.3 -i "../References/Screen Recording 2026-12-16 191956.mp4" -t 8.6 -an -vf "delogo=x=998:y=629:w=27:h=35,delogo=x=916:y=446:w=92:h=103:enable='between(t,0.23,0.89)',format=rgb24" -f rawvideo work/live.rgb
+
+Optional audio mix reconstruction in a scratch copy with a fresh output name
+ffmpeg -i work/asva-score.wav -i work/asva-engine.wav -i "../References/Screen Recording 2026-12-16 191956.mp4" -/filter_complex work/mix.txt -map "[out]" -ar 48000 -c:a pcm_s24le work/rebuilt-mix.wav
+
+Compilation and render from the saved master mix in PowerShell 7.4 or later with native binary piping
+g++ -std=c++17 -fopenmp -O3 -march=native -ffast-math -o work/film.exe work/camera.cpp
+.\work\film.exe | ffmpeg -n -hide_banner -loglevel warning -f rawvideo -pix_fmt rgb24 -s:v 1920x864 -r 24 -i pipe:0 -i work/asva-mix.wav -map 0:v -map 1:a -vf "pad=1920:1080:0:108:black,scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd,format=yuv420p,setsar=1" -c:v libx264 -crf 15 -preset fast -threads 5 -profile:v high -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv -c:a aac -b:a 288k -ar 48000 -ac 2 -metadata title="ASVA | Interceptor 650" -metadata comment="Bengaluru. A short film combining supplied live footage with generated imagery, animation, original music and sound design." -movflags +faststart -t 30 "Asva-rebuilt.mp4"
+
+Image export
+The 4x pass used Real-ESRGAN ncnn Vulkan, Windows build 20220424, model realesrgan-x4plus, tile size 256 and 1:2:1 threads. Sharp finished the five PNGs at 7680 by 4320 with embedded sRGB profiles. The original input and each retained 4x intermediate are under work.
+
+External references consulted
+https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-interceptor-technical-specifications-india.pdf
+https://www.pirelli.com/tyres/en-ww/motorcycle/catalogue/product/scorpion-rally-str
+https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0
+Portable dependency SHA-256  abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d
