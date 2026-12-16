@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,472
+No video model.
+
+2
+00:00:01,422 --> 00:00:02,746
+Zero credits.
+
+3
+00:00:02,746 --> 00:00:07,905
+It wrote its own C plus plus renderer, and animated one still photo with sine waves.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,602
+OpenAI just launched GPT 6.3 Astra.
+
+2
+00:00:03,552 --> 00:00:05,568
+And they say it can make its own films!
+

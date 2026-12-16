@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,364
+Then it built the entire bike in Blender.
+
+2
+00:00:02,314 --> 00:00:04,483
+Five hundred and thirty-five parts!
+
