@@ -1,0 +1,20 @@
+OpenAI says GPT-6.3 Astra can make its own films, so I gave it my Royal Enfield Interceptor 650. It wrote the design rulebook, built a 535-part Blender model and painted five stunning 8K wallpapers of Asva. Then I asked for a real film, and got one still photo of a rider bobbing on sine waves, rendered in C++ it wrote itself. 🙃
+
+---- Longer LinkedIn version ----
+
+OpenAI says GPT-6.3 Astra can make its own films. So I put it to work on my Royal Enfield Interceptor 650.
+
+What it nailed:
+→ A full design rulebook: flat chestnut seat, +20% tyre width, 75% matte black. Then it generated every revision until I picked the winner.
+→ A 535-part 3D model in Blender.
+→ Five 8K Bengaluru wallpapers of the finished bike. I named her Asva, Sanskrit for horse. Honestly stunning.
+
+Then I asked for one last thing: "a real video shot on a camera."
+
+What came back: one still photo of a rider, bobbing on sine waves, from a C++ renderer it wrote itself. No video model. Zero credits.
+
+Stills: 10/10. Film: we don't talk about the film.
+
+Truly the best output from GPT-6.3 Astra.
+
+#GPT63Astra #OpenAI #Codex #RoyalEnfield #Interceptor650 #AIart

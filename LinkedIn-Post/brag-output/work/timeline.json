@@ -1,0 +1,460 @@
+{
+ "fps": 30,
+ "total": 64.375,
+ "beat": 0.625,
+ "scenes": [
+  {
+   "name": "hook",
+   "start": 0,
+   "end": 6.25,
+   "vo": {
+    "id": "s01",
+    "at": 0.6,
+    "dur": 5.088333
+   },
+   "cues": [
+    {
+     "a": 0.6,
+     "b": 3.967,
+     "text": "OpenAI just launched GPT-6.3 Astra."
+    },
+    {
+     "a": 3.917,
+     "b": 5.933,
+     "text": "And they say it can make its own films!"
+    }
+   ]
+  },
+  {
+   "name": "promise",
+   "start": 6.25,
+   "end": 12.5,
+   "vo": {
+    "id": "s02",
+    "at": 6.45,
+    "dur": 5.512333
+   },
+   "cues": [
+    {
+     "a": 6.45,
+     "b": 8.137,
+     "text": "Their best visual model ever."
+    },
+    {
+     "a": 8.087,
+     "b": 9.242,
+     "text": "It sees motion."
+    },
+    {
+     "a": 9.242,
+     "b": 10.351,
+     "text": "It hears sound."
+    },
+    {
+     "a": 10.351,
+     "b": 12.202,
+     "text": "It even made its own launch film."
+    }
+   ]
+  },
+  {
+   "name": "turn",
+   "start": 12.5,
+   "end": 16.25,
+   "vo": {
+    "id": "s03",
+    "at": 12.7,
+    "dur": 2.81675
+   },
+   "cues": [
+    {
+     "a": 12.7,
+     "b": 15.814,
+     "text": "So I handed it my Royal Enfield Interceptor 650."
+    }
+   ]
+  },
+  {
+   "name": "design",
+   "start": 16.25,
+   "end": 25,
+   "vo": {
+    "id": "s04",
+    "at": 16.45,
+    "dur": 7.645625
+   },
+   "cues": [
+    {
+     "a": 16.45,
+     "b": 17.885,
+     "text": "It wrote the whole rulebook."
+    },
+    {
+     "a": 17.835,
+     "b": 19.224,
+     "text": "Flat chestnut seat."
+    },
+    {
+     "a": 19.224,
+     "b": 21.006,
+     "text": "Twenty percent wider tyres."
+    },
+    {
+     "a": 21.006,
+     "b": 23.032,
+     "text": "Seventy-five percent matte black."
+    },
+    {
+     "a": 23.032,
+     "b": 24.351,
+     "text": "I just picked the winner."
+    }
+   ]
+  },
+  {
+   "name": "blender",
+   "start": 25,
+   "end": 30,
+   "vo": {
+    "id": "s05",
+    "at": 25.2,
+    "dur": 3.995
+   },
+   "cues": [
+    {
+     "a": 25.2,
+     "b": 27.338,
+     "text": "Then it built the entire bike in Blender."
+    },
+    {
+     "a": 27.288,
+     "b": 29.457,
+     "text": "Five hundred and thirty-five parts!"
+    }
+   ]
+  },
+  {
+   "name": "asva",
+   "start": 30,
+   "end": 36.25,
+   "vo": {
+    "id": "s06",
+    "at": 30.2,
+    "dur": 5.563667
+   },
+   "cues": [
+    {
+     "a": 30.2,
+     "b": 31.388,
+     "text": "I named her Asva."
+    },
+    {
+     "a": 31.338,
+     "b": 32.816,
+     "text": "Sanskrit for horse."
+    },
+    {
+     "a": 32.816,
+     "b": 34.667,
+     "text": "And these 8K wallpapers?"
+    },
+    {
+     "a": 34.667,
+     "b": 36.001,
+     "text": "Absolutely stunning."
+    }
+   ]
+  },
+  {
+   "name": "ask",
+   "start": 36.25,
+   "end": 40.625,
+   "vo": {
+    "id": "s07",
+    "at": 36.45,
+    "dur": 3.803625
+   },
+   "cues": [
+    {
+     "a": 36.45,
+     "b": 38.124,
+     "text": "So I asked for one last thing."
+    },
+    {
+     "a": 38.074,
+     "b": 39.206,
+     "text": "A real film."
+    },
+    {
+     "a": 39.206,
+     "b": 40.479,
+     "text": "Shot on a camera."
+    }
+   ]
+  },
+  {
+   "name": "film",
+   "start": 40.625,
+   "end": 45,
+   "vo": {
+    "id": "s08",
+    "at": 40.875,
+    "dur": 0.52725
+   },
+   "cues": [
+    {
+     "a": 40.875,
+     "b": 41.728,
+     "text": "Here it is."
+    }
+   ]
+  },
+  {
+   "name": "omg",
+   "start": 45,
+   "end": 48.75,
+   "vo": {
+    "id": "s09",
+    "at": 45.5,
+    "dur": 2.542708
+   },
+   "cues": [
+    {
+     "a": 45.5,
+     "b": 47.151,
+     "text": "Oh my god..."
+    },
+    {
+     "a": 47.101,
+     "b": 48.351,
+     "text": "What is this?"
+    }
+   ]
+  },
+  {
+   "name": "reveal",
+   "start": 48.75,
+   "end": 56.875,
+   "vo": {
+    "id": "s10",
+    "at": 48.95,
+    "dur": 7.3885
+   },
+   "cues": [
+    {
+     "a": 48.95,
+     "b": 50.177,
+     "text": "No video model."
+    },
+    {
+     "a": 50.127,
+     "b": 51.451,
+     "text": "Zero credits."
+    },
+    {
+     "a": 51.451,
+     "b": 56.61,
+     "text": "It wrote its own C++ renderer, and animated one still photo with sine waves."
+    }
+   ]
+  },
+  {
+   "name": "end",
+   "start": 56.875,
+   "end": 64.375,
+   "vo": {
+    "id": "s11",
+    "at": 57.125,
+    "dur": 5.255667
+   },
+   "cues": [
+    {
+     "a": 57.125,
+     "b": 58.233,
+     "text": "So there you have it."
+    },
+    {
+     "a": 58.183,
+     "b": 62.638,
+     "text": "Truly... the best output from GPT-6.3 Astra."
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.6,
+   "b": 3.967,
+   "text": "OpenAI just launched GPT-6.3 Astra.",
+   "scene": "hook"
+  },
+  {
+   "a": 3.917,
+   "b": 5.933,
+   "text": "And they say it can make its own films!",
+   "scene": "hook"
+  },
+  {
+   "a": 6.45,
+   "b": 8.137,
+   "text": "Their best visual model ever.",
+   "scene": "promise"
+  },
+  {
+   "a": 8.087,
+   "b": 9.242,
+   "text": "It sees motion.",
+   "scene": "promise"
+  },
+  {
+   "a": 9.242,
+   "b": 10.351,
+   "text": "It hears sound.",
+   "scene": "promise"
+  },
+  {
+   "a": 10.351,
+   "b": 12.202,
+   "text": "It even made its own launch film.",
+   "scene": "promise"
+  },
+  {
+   "a": 12.7,
+   "b": 15.814,
+   "text": "So I handed it my Royal Enfield Interceptor 650.",
+   "scene": "turn"
+  },
+  {
+   "a": 16.45,
+   "b": 17.885,
+   "text": "It wrote the whole rulebook.",
+   "scene": "design"
+  },
+  {
+   "a": 17.835,
+   "b": 19.224,
+   "text": "Flat chestnut seat.",
+   "scene": "design"
+  },
+  {
+   "a": 19.224,
+   "b": 21.006,
+   "text": "Twenty percent wider tyres.",
+   "scene": "design"
+  },
+  {
+   "a": 21.006,
+   "b": 23.032,
+   "text": "Seventy-five percent matte black.",
+   "scene": "design"
+  },
+  {
+   "a": 23.032,
+   "b": 24.351,
+   "text": "I just picked the winner.",
+   "scene": "design"
+  },
+  {
+   "a": 25.2,
+   "b": 27.338,
+   "text": "Then it built the entire bike in Blender.",
+   "scene": "blender"
+  },
+  {
+   "a": 27.288,
+   "b": 29.457,
+   "text": "Five hundred and thirty-five parts!",
+   "scene": "blender"
+  },
+  {
+   "a": 30.2,
+   "b": 31.388,
+   "text": "I named her Asva.",
+   "scene": "asva"
+  },
+  {
+   "a": 31.338,
+   "b": 32.816,
+   "text": "Sanskrit for horse.",
+   "scene": "asva"
+  },
+  {
+   "a": 32.816,
+   "b": 34.667,
+   "text": "And these 8K wallpapers?",
+   "scene": "asva"
+  },
+  {
+   "a": 34.667,
+   "b": 36.001,
+   "text": "Absolutely stunning.",
+   "scene": "asva"
+  },
+  {
+   "a": 36.45,
+   "b": 38.124,
+   "text": "So I asked for one last thing.",
+   "scene": "ask"
+  },
+  {
+   "a": 38.074,
+   "b": 39.206,
+   "text": "A real film.",
+   "scene": "ask"
+  },
+  {
+   "a": 39.206,
+   "b": 40.479,
+   "text": "Shot on a camera.",
+   "scene": "ask"
+  },
+  {
+   "a": 40.875,
+   "b": 41.728,
+   "text": "Here it is.",
+   "scene": "film"
+  },
+  {
+   "a": 45.5,
+   "b": 47.151,
+   "text": "Oh my god...",
+   "scene": "omg"
+  },
+  {
+   "a": 47.101,
+   "b": 48.351,
+   "text": "What is this?",
+   "scene": "omg"
+  },
+  {
+   "a": 48.95,
+   "b": 50.177,
+   "text": "No video model.",
+   "scene": "reveal"
+  },
+  {
+   "a": 50.127,
+   "b": 51.451,
+   "text": "Zero credits.",
+   "scene": "reveal"
+  },
+  {
+   "a": 51.451,
+   "b": 56.61,
+   "text": "It wrote its own C++ renderer, and animated one still photo with sine waves.",
+   "scene": "reveal"
+  },
+  {
+   "a": 57.125,
+   "b": 58.233,
+   "text": "So there you have it.",
+   "scene": "end"
+  },
+  {
+   "a": 58.183,
+   "b": 62.638,
+   "text": "Truly... the best output from GPT-6.3 Astra.",
+   "scene": "end"
+  }
+ ]
+}

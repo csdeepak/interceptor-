@@ -1,0 +1,383 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Asva × GPT-6.3 Astra</title>
+<script src="data.js"></script>
+<style>
+  html,body{margin:0;background:#0b0c0d;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0c0d;color:#f1ebdf;font-family:'Segoe UI',sans-serif}
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .a{position:absolute}
+  .bahn{font-family:Bahnschrift,'Segoe UI',sans-serif}
+  .kick{font-family:Bahnschrift;font-weight:600;letter-spacing:.32em;color:#f2a33a;font-size:26px;text-transform:uppercase;white-space:nowrap}
+  .big{font-family:Bahnschrift;font-weight:700;white-space:nowrap;line-height:1}
+  .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .chip{display:inline-block;font-family:Bahnschrift;font-weight:600;font-size:32px;letter-spacing:.08em;padding:12px 26px;border:2px solid #f2a33a;border-radius:999px;color:#f1ebdf;background:rgba(11,12,13,.72);white-space:nowrap}
+  #cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;opacity:0}
+  #cap span{display:inline-block;max-width:1560px;font-family:'Segoe UI';font-weight:600;font-size:44px;line-height:1.25;color:#fbf7ef;background:rgba(8,9,10,.66);padding:12px 30px;border-radius:14px}
+  #grain{position:absolute;inset:0;width:1920px;height:1080px;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+  /* hook */
+  #earth{position:absolute;width:3400px;height:3400px;left:-740px;border-radius:50%;background:radial-gradient(circle at 50% 0%,#1d4466 0%,#0d1c2b 18%,#05080b 42%);box-shadow:0 -3px 26px rgba(150,200,255,.55),0 -14px 140px rgba(80,140,255,.28)}
+  #h-title span{display:inline-block}
+  /* promise */
+  .row{position:absolute;left:150px;display:flex;align-items:baseline;gap:34px;white-space:nowrap}
+  .row .n{font-family:Bahnschrift;font-weight:600;font-size:34px;color:#f2a33a;width:56px}
+  .row .t{font-family:Bahnschrift;font-weight:700;font-size:70px}
+  /* design */
+  .card{position:absolute;top:236px;width:420px;height:280px;border-radius:16px;overflow:hidden;background:#222;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .card img{width:100%;height:100%;object-fit:cover}
+  .clabel{position:absolute;top:540px;width:420px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:26px;letter-spacing:.14em;color:#c9c3b8;white-space:nowrap}
+  .stamp{position:absolute;right:14px;top:14px;font-family:Bahnschrift;font-weight:700;font-size:28px;letter-spacing:.08em;padding:8px 16px;border-radius:10px;white-space:nowrap}
+  /* code */
+  #panel{position:absolute;left:90px;top:112px;width:1080px;height:770px;border-radius:18px;background:#121416;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;border:1px solid #23262a}
+  #panel .hdr{height:54px;background:#1a1d20;display:flex;align-items:center;gap:10px;padding:0 22px;font-family:'Segoe UI';font-size:22px;color:#9aa0a6}
+  #panel .dot{width:14px;height:14px;border-radius:50%}
+  #codewrap{position:absolute;top:70px;left:0;right:0;bottom:12px;overflow:hidden}
+  #code{position:absolute;left:0;right:0;top:0;font-family:Consolas,monospace;font-size:23px}
+  .cl{height:28px;line-height:28px;white-space:pre;overflow:hidden;color:#b9c0c7;padding-left:84px;position:relative}
+  .cl .ln{position:absolute;left:0;width:64px;text-align:right;color:#565c63}
+  .cl.hl{background:rgba(242,163,58,.18);color:#ffe2b8}
+  .tag{position:absolute;right:18px;font-family:Bahnschrift;font-weight:700;font-size:24px;letter-spacing:.04em;color:#111;background:#f2a33a;padding:4px 14px;border-radius:8px;white-space:nowrap}
+  .stat{position:absolute;left:1250px;white-space:nowrap}
+  .stat .v{font-family:Bahnschrift;font-weight:700;font-size:150px;line-height:.9;color:#f2a33a}
+  .stat .l{font-family:Bahnschrift;font-weight:600;font-size:30px;letter-spacing:.14em;color:#f1ebdf;margin-top:6px}
+</style></head>
+<body><div id="stage">
+
+  <!-- 1 hook -->
+  <div class="scene" id="s-hook">
+    <canvas id="stars" width="1920" height="1080" class="a" style="left:0;top:0"></canvas>
+    <div id="earth"></div>
+    <div class="a kick" id="h-kick" style="left:0;right:0;top:318px;text-align:center">OpenAI just launched</div>
+    <div class="a big" id="h-title" style="left:0;right:0;top:372px;text-align:center;font-size:196px;letter-spacing:.03em"></div>
+    <div class="a" id="h-chip" style="left:0;right:0;top:640px;text-align:center"><span class="chip">&#9654;&nbsp; MAKES ITS OWN FILMS?</span></div>
+  </div>
+
+  <!-- 2 promise -->
+  <div class="scene" id="s-promise">
+    <canvas id="globe" width="1920" height="1080" class="a" style="left:0;top:0"></canvas>
+    <div class="a kick" id="p-kick" style="left:150px;top:150px">The promise</div>
+    <div class="row" id="p-r0" style="top:240px"><span class="n">01</span><span class="t">Best visual model ever</span></div>
+    <div class="row" id="p-r1" style="top:370px"><span class="n">02</span><span class="t">Sees motion</span></div>
+    <div class="row" id="p-r2" style="top:500px"><span class="n">03</span><span class="t">Hears sound</span></div>
+    <div class="row" id="p-r3" style="top:630px"><span class="n">04</span><span class="t">Made its own launch film</span></div>
+    <div class="a" id="p-src" style="left:150px;top:772px;font-size:22px;color:#8b8f94;white-space:nowrap">Claims from OpenAI&rsquo;s launch film, &ldquo;Introducing GPT-6.3 Astra&rdquo;, Dec 2026</div>
+  </div>
+
+  <!-- 3 turn -->
+  <div class="scene" id="s-turn">
+    <div class="a" id="t-frame" style="left:800px;top:170px;width:1060px;height:707px;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.55)">
+      <img id="t-img" class="cover" src="img/01-Original.jpg">
+    </div>
+    <div class="a kick" id="t-kick" style="left:100px;top:392px">My turn</div>
+    <div class="a big" id="t-l1" style="left:100px;top:444px;font-size:46px;font-weight:600;letter-spacing:.2em">ROYAL ENFIELD</div>
+    <div class="a big" id="t-l2" style="left:96px;top:502px;font-size:92px;font-stretch:condensed;font-variation-settings:'wdth' 75,'wght' 700">INTERCEPTOR 650</div>
+  </div>
+
+  <!-- 4 design -->
+  <div class="scene" id="s-design">
+    <div class="a kick" id="d-kick" style="left:60px;top:150px">The rulebook &middot; V3</div>
+    <div class="card" id="d-c0" style="left:60px"><img src="img/02-Flat-bench.jpg"></div>
+    <div class="card" id="d-c1" style="left:520px"><img src="img/03-Oversized.jpg"><div class="stamp" id="d-x" style="background:#d2402f;color:#fff">&#10005; TOO BIG</div></div>
+    <div class="card" id="d-c2" style="left:980px"><img src="img/04-Reduced.jpg"></div>
+    <div class="card" id="d-c3" style="left:1440px"><img src="img/05-Final-V3.jpg"><div class="stamp" id="d-ok" style="background:#f2a33a;color:#111">&#10003; THE ONE</div></div>
+    <div class="clabel" id="d-l0" style="left:60px">FLAT BENCH</div>
+    <div class="clabel" id="d-l1" style="left:520px">BIGGER TYRES</div>
+    <div class="clabel" id="d-l2" style="left:980px">TONED DOWN</div>
+    <div class="clabel" id="d-l3" style="left:1440px">FINAL V3</div>
+    <div class="a" style="left:0;right:0;top:640px;text-align:center;white-space:nowrap">
+      <span class="chip" id="d-k0">FLAT CHESTNUT SEAT</span>&nbsp;&nbsp;
+      <span class="chip" id="d-k1">+20% TYRE WIDTH</span>&nbsp;&nbsp;
+      <span class="chip" id="d-k2">75% MATTE BLACK</span>
+    </div>
+  </div>
+
+  <!-- 5 blender -->
+  <div class="scene" id="s-blender">
+    <div class="a" id="b-frame" style="left:640px;top:130px;width:1200px;height:835px;border-radius:18px;overflow:hidden;background:#2b2d30;box-shadow:0 30px 90px rgba(0,0,0,.55)">
+      <div style="height:54px;background:#303236;display:flex;align-items:center;padding:0 22px;gap:10px;font-size:22px;color:#b9bdc2"><span style="color:#f2a33a">&#9679;</span> Interceptor.blend</div>
+      <div style="position:absolute;top:54px;left:0;right:0;bottom:0;overflow:hidden"><img id="b-img" class="cover" src="img/06-Blender.jpg"></div>
+    </div>
+    <div class="a kick" id="b-kick" style="left:110px;top:300px">Built in Blender</div>
+    <div class="a big" id="b-n1" style="left:104px;top:350px;font-size:190px;color:#f1ebdf">0</div>
+    <div class="a kick" id="b-l1" style="left:112px;top:548px;color:#c9c3b8">Parts</div>
+    <div class="a big" id="b-n2" style="left:106px;top:610px;font-size:104px;color:#f2a33a">328,388</div>
+    <div class="a kick" id="b-l2" style="left:112px;top:722px;color:#c9c3b8">Triangles</div>
+  </div>
+
+  <!-- 6 asva -->
+  <div class="scene" id="s-asva">
+    <img id="a-imgA" class="cover" src="img/05-Cubbon-Park.jpg">
+    <img id="a-f0" class="cover" src="img/03-Namma-Metro.jpg" style="opacity:0"><img id="a-f1" class="cover" src="img/01-Indiranagar.jpg" style="opacity:0"><img id="a-f2" class="cover" src="img/02-Jayanagar.jpg" style="opacity:0">
+    <div class="a" id="a-grad" style="inset:0;background:linear-gradient(90deg,rgba(8,9,10,.82) 0%,rgba(8,9,10,.55) 34%,rgba(8,9,10,0) 60%)"></div><div class="a" id="a-top" style="left:0;top:0;width:1920px;height:220px;opacity:0;background:linear-gradient(180deg,rgba(8,9,10,.75),rgba(8,9,10,0))"></div><div class="a kick" id="a-wk" style="left:80px;top:64px;opacity:0">8K wallpapers &middot; 7680 &times; 4320</div>
+    <div class="a" id="a-dev" style="left:118px;top:282px;font-family:'Nirmala UI';font-size:72px;color:#efe1c5">&#2309;&#2358;&#2381;&#2357;</div>
+    <svg class="a" id="a-logo" viewBox="0 0 680 180" style="left:104px;top:386px;width:620px;height:164px;overflow:visible">
+      <g fill="#f1ebdf">
+        <g id="a-L0"><path fill-rule="evenodd" d="M10 161L25 156L92 12H96L162 156L176 161V165H111V161L129 157L110 115H55L37 156L58 161V165H10ZM60 105H106L83 53Z"/></g>
+        <g id="a-L1"><path d="M301 57H295C292 29 275 19 255 19C235 19 223 30 223 45C223 60 234 68 263 79C296 91 310 101 310 126C310 153 283 169 255 169C236 169 223 165 216 162L208 167H204V118H210C213 144 228 162 256 162C274 162 287 152 287 136C287 120 272 112 248 103C215 90 201 77 201 54C201 29 225 12 254 12C270 12 285 16 291 19L298 13H301Z"/></g>
+        <g id="a-L2"><path d="M334 17H404V21L385 25L432 129L477 26L455 21V17H506V21L488 26L425 169H420L351 25L334 21Z"/></g>
+        <g id="a-L3"><path transform="translate(493,0)" fill-rule="evenodd" d="M10 161L25 156L92 12H96L162 156L176 161V165H111V161L129 157L110 115H55L37 156L58 161V165H10ZM60 105H106L83 53Z"/></g>
+      </g>
+    </svg>
+    <div class="a" id="a-sub" style="left:122px;top:572px;font-family:Bahnschrift;font-weight:600;font-size:28px;letter-spacing:.42em;color:#e8dcc6;white-space:nowrap">INTERCEPTOR 650</div>
+    <div class="a kick" id="a-kick" style="left:122px;top:648px">Sanskrit for horse</div>
+    <div class="a" id="a-chip" style="left:118px;top:716px"><span class="chip">8K &middot; 7680 &times; 4320 &middot; BENGALURU</span></div>
+  </div>
+
+  <!-- 7 ask -->
+  <div class="scene" id="s-ask">
+    <div class="a" id="k-vf" style="inset:110px 150px">
+      <div class="a" style="left:0;top:0;width:90px;height:90px;border-left:5px solid #f1ebdf;border-top:5px solid #f1ebdf"></div>
+      <div class="a" style="right:0;top:0;width:90px;height:90px;border-right:5px solid #f1ebdf;border-top:5px solid #f1ebdf"></div>
+      <div class="a" style="left:0;bottom:0;width:90px;height:90px;border-left:5px solid #f1ebdf;border-bottom:5px solid #f1ebdf"></div>
+      <div class="a" style="right:0;bottom:0;width:90px;height:90px;border-right:5px solid #f1ebdf;border-bottom:5px solid #f1ebdf"></div>
+      <div class="a" id="k-rec" style="left:40px;top:34px;font-family:Bahnschrift;font-weight:700;font-size:34px;color:#f1ebdf"><span id="k-dot" style="color:#e3392b">&#9679;</span> REC</div>
+      <div class="a" id="k-tc" style="right:40px;top:34px;font-family:Consolas;font-size:32px;color:#f1ebdf">00:00:00:00</div>
+    </div>
+    <div class="a kick" id="k-kick" style="left:0;right:0;top:372px;text-align:center">The brief</div>
+    <div class="a" id="k-quote" style="left:0;right:0;top:430px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:66px;white-space:nowrap"></div>
+    <div class="a" id="k-who" style="left:0;right:0;top:532px;text-align:center;font-size:30px;color:#9aa0a6">&mdash; me, to GPT-6.3 Astra</div>
+  </div>
+
+  <!-- 8 film + 9 omg (shared picture) -->
+  <div class="scene" id="s-film">
+    <div class="a" id="f-wrap" style="left:0;top:108px;width:1920px;height:864px;overflow:hidden">
+      <img id="film" class="cover" src="film/f001.jpg">
+    </div>
+    <div class="a kick" id="f-label" style="left:60px;top:44px;color:#c9c3b8;font-size:22px">Asva &middot; the film &middot; by GPT-6.3 Astra</div>
+    <div class="a big" id="o-1" style="left:0;right:0;top:380px;text-align:center;font-size:128px;text-shadow:0 6px 40px rgba(0,0,0,.8)">Oh my god&hellip;</div>
+    <div class="a big" id="o-2" style="left:0;right:0;top:536px;text-align:center;font-size:128px;color:#f2a33a;text-shadow:0 6px 40px rgba(0,0,0,.8)">What is this?</div>
+  </div>
+
+  <!-- 10 reveal -->
+  <div class="scene" id="s-reveal">
+    <div id="panel">
+      <div class="hdr"><span class="dot" style="background:#e3594b"></span><span class="dot" style="background:#e3b341"></span><span class="dot" style="background:#4fb35d"></span>&nbsp;&nbsp;camera.cpp &nbsp;&mdash;&nbsp; written by GPT-6.3 Astra</div>
+      <div id="codewrap"><div id="code"></div></div>
+    </div>
+    <div class="stat" id="r-s0" style="top:150px"><div class="v">0</div><div class="l">VIDEO MODELS</div></div>
+    <div class="stat" id="r-s1" style="top:390px"><div class="v">0</div><div class="l">CREDITS SPENT</div></div>
+    <div class="stat" id="r-s2" style="top:630px"><div class="v">1</div><div class="l">C++ RENDERER IT WROTE</div></div>
+  </div>
+
+  <!-- 11 end -->
+  <div class="scene" id="s-end">
+    <img id="e-img" class="cover" src="img/04-Vidhana-Soudha.jpg">
+    <div class="a" style="inset:0;background:linear-gradient(15deg,rgba(8,9,10,.9) 0%,rgba(8,9,10,.55) 38%,rgba(8,9,10,0) 62%)"></div>
+    <div class="a" id="e-1" style="left:120px;top:600px;font-size:42px;color:#e8dcc6">So there you have it.</div>
+    <div class="a big" id="e-2" style="left:116px;top:660px;font-size:76px;line-height:1.08">Truly&hellip; the best output<br>from <span style="color:#f2a33a">GPT-6.3 Astra.</span></div>
+    <div class="a" id="e-3" style="left:120px;top:842px;font-size:32px;font-style:italic;color:#c9c3b8">(the wallpapers really are stunning, though)</div>
+  </div>
+
+  <div id="cap"><span id="captext"></span></div>
+  <canvas id="grain" width="480" height="270"></canvas>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const S = Object.fromEntries(TL.scenes.map((s) => [s.name, s]));
+const cue = (n, i) => S[n].cues[i].a;
+
+function sceneAlpha(s, t, fin = 0.16, fout = 0.16) {
+  if (t < s.start - 1e-6 || t >= s.end) return 0;
+  let a = 1;
+  if (fin > 0) a = Math.min(a, lin(t, s.start, s.start + fin));
+  if (fout > 0) a = Math.min(a, 1 - lin(t, s.end - fout, s.end));
+  return a;
+}
+function show(el, o) { el.style.opacity = o; el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; }
+function rise(el, t, at, dur = 0.5, dy = 26, blur = 5) {
+  const p = eo(lin(t, at, at + dur));
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = blur && p < 1 ? `blur(${(1 - p) * blur}px)` : 'none';
+  return p;
+}
+
+// ---- static setup ----
+const TITLE = 'GPT-6.3 ASTRA';
+$('h-title').innerHTML = [...TITLE].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const HL = { 14: 'the ride = a sine wave', 22: 'the rider = 1 still photo', 34: 'the wheels = sine waves too' };
+$('code').innerHTML = CODE.map((l, i) => {
+  const txt = l.length > 70 ? l.slice(0, 70) : l;
+  const esc = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<div class="cl" id="cl${i}"><span class="ln">${CODE_START + i}</span>${esc}${HL[i] ? `<span class="tag" id="tag${i}" style="opacity:0">&larr; ${HL[i]}</span>` : ''}</div>`;
+}).join('');
+
+// seeded random
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+const starR = rng(7);
+const STARS = Array.from({ length: 260 }, () => ({ x: starR() * 1920, y: starR() * 820, r: 0.5 + starR() * 1.6, p: starR() * 6.28, s: 0.6 + starR() * 2 }));
+
+function drawStars(t) {
+  const c = $('stars').getContext('2d'); c.clearRect(0, 0, 1920, 1080);
+  for (const s of STARS) { const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.p + t * s.s)); c.fillStyle = `rgba(235,240,255,${a * 0.8})`; c.beginPath(); c.arc(s.x + t * 6, s.y - t * 2, s.r, 0, 6.283); c.fill(); }
+}
+function drawGlobe(t, alpha) {
+  const c = $('globe').getContext('2d'); c.clearRect(0, 0, 1920, 1080);
+  const cx = 1460, cy = 500, R = 340, rot = t * 0.32, tilt = 0.38;
+  c.lineWidth = 1.6;
+  const proj = (lat, lon) => {
+    let x = Math.cos(lat) * Math.sin(lon + rot), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon + rot);
+    const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+    return [cx + x * R, cy - y2 * R, z2];
+  };
+  const line = (pts) => { for (let i = 1; i < pts.length; i++) { const [x0, y0, z0] = pts[i - 1], [x1, y1, z1] = pts[i]; const front = (z0 + z1) / 2; c.strokeStyle = `rgba(241,235,223,${alpha * (front > 0 ? 0.5 : 0.1)})`; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); } };
+  for (let la = -75; la <= 75; la += 15) { const pts = []; for (let lo = 0; lo <= 360; lo += 6) pts.push(proj(la * Math.PI / 180, lo * Math.PI / 180)); line(pts); }
+  for (let lo = 0; lo < 360; lo += 15) { const pts = []; for (let la = -90; la <= 90; la += 6) pts.push(proj(la * Math.PI / 180, lo * Math.PI / 180)); line(pts); }
+  const g = c.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.25); g.addColorStop(0, `rgba(242,163,58,${0.08 * alpha})`); g.addColorStop(1, 'rgba(242,163,58,0)'); c.fillStyle = g; c.fillRect(cx - R * 1.3, cy - R * 1.3, R * 2.6, R * 2.6);
+}
+const gctx = $('grain').getContext('2d'), gimg = gctx.createImageData(480, 270);
+function drawGrain(frame) { const r = rng(frame * 2654435761 + 1); const d = gimg.data; for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+
+// ---- preload ----
+const FILM_N = 135;
+const filmFrames = Array.from({ length: FILM_N }, (_, i) => `film/f${String(i + 1).padStart(3, '0')}.jpg`);
+window.ready = (async () => {
+  await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+  await Promise.all(filmFrames.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
+  await document.fonts.ready;
+  return true;
+})();
+
+let lastFilm = '';
+window.renderAt = async (t, frame = 0, poster = false) => {
+  // ---------- 1 hook ----------
+  { const s = S.hook, a = sceneAlpha(s, t, 0.45, 0.16); show($('s-hook'), a);
+    if (a > 0) {
+      drawStars(t);
+      $('earth').style.top = `${1080 - 150 - 130 * eo(lin(t, 0, 6))}px`;
+      rise($('h-kick'), t, 0.35, 0.5);
+      [...$('h-title').children].forEach((sp, i) => { const p = eo(lin(t, 0.6 + i * 0.045, 1.1 + i * 0.045)); sp.style.opacity = p; sp.style.transform = `translateY(${(1 - p) * 40}px)`; sp.style.filter = p < 1 ? `blur(${(1 - p) * 10}px)` : 'none'; });
+      $('h-title').style.transform = `scale(${1 + 0.03 * lin(t, 0, 6)})`;
+      rise($('h-chip'), t, cue('hook', 1) + 0.1, 0.45);
+    } }
+  // ---------- 2 promise ----------
+  { const s = S.promise, a = sceneAlpha(s, t); show($('s-promise'), a);
+    if (a > 0) {
+      drawGlobe(t, eo(lin(t, s.start, s.start + 0.8)));
+      rise($('p-kick'), t, s.start + 0.05, 0.4);
+      for (let i = 0; i < 4; i++) { const at = cue('promise', i) - 0.05; const el = $('p-r' + i); const p = eo(lin(t, at, at + 0.45)); el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -40}px)`;
+        const next = i < 3 ? cue('promise', i + 1) - 0.05 : 1e9; el.querySelector('.t').style.color = t >= next ? '#cfc8bc' : '#f1ebdf'; }
+      rise($('p-src'), t, s.start + 0.4, 0.5, 10, 0);
+    } }
+  // ---------- 3 turn ----------
+  { const s = S.turn, a = sceneAlpha(s, t); show($('s-turn'), a);
+    if (a > 0) {
+      const p = eio(lin(t, s.start, s.start + 0.7));
+      $('t-frame').style.clipPath = `inset(0 0 0 ${(1 - p) * 100}% round 20px)`;
+      $('t-img').style.transform = `scale(${1.1 - 0.08 * lin(t, s.start, s.end)})`;
+      rise($('t-kick'), t, s.start + 0.2, 0.45); rise($('t-l1'), t, s.start + 0.35, 0.5); rise($('t-l2'), t, s.start + 0.5, 0.55, 30, 8);
+    } }
+  // ---------- 4 design ----------
+  { const s = S.design, a = sceneAlpha(s, t); show($('s-design'), a);
+    if (a > 0) {
+      rise($('d-kick'), t, s.start + 0.05, 0.4);
+      const win = cue('design', 4);
+      for (let i = 0; i < 4; i++) {
+        const at = s.start + 0.15 + i * 0.22, p = eo(lin(t, at, at + 0.5)), c = $('d-c' + i), l = $('d-l' + i);
+        const sel = eio(lin(t, win, win + 0.5));
+        const dim = i === 3 ? 1 : 1 - 0.62 * sel;
+        const sc = i === 3 ? 1 + 0.1 * sel : 1;
+        c.style.opacity = p * dim; l.style.opacity = p * dim;
+        c.style.transform = `translateY(${(1 - p) * 40 - (i === 3 ? 18 * sel : 0)}px) scale(${sc})`;
+        c.style.boxShadow = i === 3 && sel > 0 ? `0 0 0 ${4 * sel}px #f2a33a, 0 24px 70px rgba(242,163,58,${0.35 * sel})` : '0 18px 50px rgba(0,0,0,.45)';
+        l.style.color = i === 3 && sel > 0.5 ? '#f2a33a' : '#c9c3b8';
+      }
+      // "Twenty percent wider tyres" -> the oversized one gets struck out
+      const xp = eo(lin(t, cue('design', 2) + 0.2, cue('design', 2) + 0.45)); $('d-x').style.opacity = xp; $('d-x').style.transform = `scale(${1.4 - 0.4 * xp}) rotate(-6deg)`;
+      const op = eo(lin(t, win + 0.25, win + 0.5)); $('d-ok').style.opacity = op; $('d-ok').style.transform = `scale(${1.4 - 0.4 * op}) rotate(4deg)`;
+      for (let i = 0; i < 3; i++) rise($('d-k' + i), t, cue('design', i + 1) - 0.05, 0.4, 20, 0);
+    } }
+  // ---------- 5 blender ----------
+  { const s = S.blender, a = sceneAlpha(s, t); show($('s-blender'), a);
+    if (a > 0) {
+      const p = eo(lin(t, s.start, s.start + 0.6));
+      $('b-frame').style.opacity = p; $('b-frame').style.transform = `translateY(${(1 - p) * 40}px)`;
+      $('b-img').style.transform = `scale(${1.02 + 0.07 * lin(t, s.start, s.end)}) translateX(${-14 * lin(t, s.start, s.end)}px)`;
+      rise($('b-kick'), t, s.start + 0.2, 0.45);
+      const c0 = s.start + 0.5, c1 = cue('blender', 1) + 1.1;
+      rise($('b-n1'), t, c0, 0.4, 20, 0); rise($('b-l1'), t, c0 + 0.1, 0.4, 14, 0);
+      $('b-n1').textContent = String(Math.round(535 * eo(lin(t, c0, c1))));
+      rise($('b-n2'), t, cue('blender', 1) + 0.2, 0.45, 20, 0); rise($('b-l2'), t, cue('blender', 1) + 0.3, 0.45, 14, 0);
+    } }
+  // ---------- 6 asva ----------
+  { const s = S.asva, a = sceneAlpha(s, t); show($('s-asva'), a);
+    if (a > 0) {
+      const k = lin(t, s.start, s.end), flips = [33.125, 34.375, 35.625];
+      $('a-imgA').style.transform = `scale(${1.12 - 0.07 * k})`;
+      flips.forEach((f, i) => { const im = $('a-f' + i); im.style.opacity = lin(t, f, f + 0.08); im.style.transform = `scale(${1.1 - 0.06 * lin(t, f, f + 1.4)})`; });
+      const out = 1 - lin(t, flips[0] - 0.12, flips[0]); ['a-dev', 'a-logo', 'a-sub', 'a-kick', 'a-chip', 'a-grad'].forEach((id) => { $(id).style.visibility = out > 0 ? 'visible' : 'hidden'; });
+      $('a-grad').style.opacity = out; $('a-top').style.opacity = lin(t, flips[0], flips[0] + 0.1); $('a-wk').style.opacity = lin(t, flips[0], flips[0] + 0.1);
+      const c0 = cue('asva', 0);
+      rise($('a-dev'), t, c0 + 0.05, 0.5);
+      for (let i = 0; i < 4; i++) { const g = $('a-L' + i), p = eo(lin(t, c0 + 0.15 + i * 0.09, c0 + 0.65 + i * 0.09)); g.style.opacity = p; g.style.transform = `translateY(${(1 - p) * 30}px)`; }
+      rise($('a-sub'), t, c0 + 0.6, 0.5, 12, 0);
+      rise($('a-kick'), t, cue('asva', 1) - 0.05, 0.4);
+      rise($('a-chip'), t, cue('asva', 2) - 0.05, 0.45, 18, 0);
+      if (out < 1) ['a-dev', 'a-logo', 'a-sub', 'a-kick', 'a-chip'].forEach((id) => { $(id).style.opacity = Math.min(+$(id).style.opacity || 1, out); });
+    } }
+  // ---------- 7 ask ----------
+  { const s = S.ask, a = sceneAlpha(s, t); show($('s-ask'), a);
+    if (a > 0) {
+      const el = t - s.start;
+      $('k-dot').style.opacity = (Math.floor(el * 2) % 2) ? 0.15 : 1;
+      const f = Math.floor(el * 30), sec = Math.floor(el);
+      $('k-tc').textContent = `00:00:${String(sec).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
+      rise($('k-kick'), t, s.start + 0.15, 0.4);
+      const Q = '“I want it to be a real video shot on a camera.”';
+      const n = Math.floor(Q.length * lin(t, s.start + 0.35, s.start + 2.0));
+      $('k-quote').textContent = Q.slice(0, n) + (n < Q.length && Math.floor(el * 4) % 2 ? '|' : '');
+      rise($('k-who'), t, s.start + 2.1, 0.45, 10, 0);
+      $('k-vf').style.opacity = 0.75 + 0.25 * eo(lin(t, s.start, s.start + 0.5));
+    } }
+  // ---------- 8 film + 9 omg ----------
+  { const sf = S.film, so = S.omg;
+    const a = Math.max(sceneAlpha(sf, t, 0.16, 0), sceneAlpha(so, t, 0, 0.16)); show($('s-film'), a);
+    if (a > 0) {
+      const inFilm = t < so.start;
+      const idx = inFilm ? clamp(Math.floor((t - sf.start) * 30) + 1, 1, FILM_N) : clamp(Math.floor((so.start - sf.start) * 30), 1, FILM_N);
+      const src = filmFrames[idx - 1];
+      if (src !== lastFilm) { $('film').src = src; lastFilm = src; await $('film').decode().catch(() => {}); }
+      const z = inFilm ? 0 : eio(lin(t, so.start + 0.05, so.start + 1.6));
+      $('film').style.transformOrigin = '58% 42%';
+      $('film').style.transform = `scale(${1 + 0.38 * z})`;
+      $('film').style.filter = `saturate(${1 - 0.65 * z}) brightness(${1 - 0.45 * z})`;
+      $('f-label').style.opacity = inFilm ? 0.9 * eo(lin(t, sf.start + 0.2, sf.start + 0.6)) : 0.9 * (1 - lin(t, so.start, so.start + 0.3));
+      if (inFilm) { $('o-1').style.opacity = 0; $('o-2').style.opacity = 0; }
+      else { rise($('o-1'), t, cue('omg', 0) + 0.05, 0.35, 20, 6); rise($('o-2'), t, cue('omg', 1) + 0.05, 0.35, 20, 6); }
+    } }
+  // ---------- 10 reveal ----------
+  { const s = S.reveal, a = sceneAlpha(s, t); show($('s-reveal'), a);
+    if (a > 0) {
+      const p = eo(lin(t, s.start, s.start + 0.6));
+      $('panel').style.opacity = p; $('panel').style.transform = `translateY(${(1 - p) * 40}px)`;
+      const first = 12 * eio(lin(t, s.start + 0.6, 53.4));
+      $('code').style.transform = `translateY(${-first * 28}px)`;
+      const hlAt = { 22: 53.95, 14: 54.65, 34: 55.35 };
+      for (const k of Object.keys(hlAt)) { const on = eo(lin(t, hlAt[k], hlAt[k] + 0.3)); $('cl' + k).classList.toggle('hl', on > 0.01); $('tag' + k).style.opacity = on; $('tag' + k).style.transform = `translateX(${(1 - on) * 30}px)`; }
+      for (let i = 0; i < 3; i++) rise($('r-s' + i), t, cue('reveal', i) - 0.05, 0.45, 24, 4);
+    } }
+  // ---------- 11 end ----------
+  { const s = S.end, a = sceneAlpha(s, t, 0.16, 0.5); show($('s-end'), a);
+    if (a > 0) {
+      $('e-img').style.transform = `scale(${1 + 0.06 * lin(t, s.start, s.end)})`;
+      rise($('e-1'), t, cue('end', 0) - 0.05, 0.4, 14, 0);
+      rise($('e-2'), t, cue('end', 1) + 0.05, 0.5, 20, 6);
+      rise($('e-3'), t, 60.9, 0.6, 10, 0);
+    } }
+  // ---------- captions ----------
+  { const hide = new Set(['ask', 'omg', 'end']); let cur = null;
+    for (let i = 0; i < TL.captions.length; i++) {
+      const c = TL.captions[i], nx = TL.captions[i + 1], sc = S[c.scene];
+      const end = Math.min(c.b + 0.35, nx ? nx.a : 1e9, sc.end - 0.05);
+      if (t >= c.a - 0.04 && t < end) { cur = { ...c, end }; break; }
+    }
+    const cap = $('cap');
+    if (cur && !hide.has(cur.scene) && !poster) { $('captext').textContent = cur.text; cap.style.opacity = Math.min(lin(t, cur.a - 0.04, cur.a + 0.06), 1 - lin(t, cur.end - 0.08, cur.end)); }
+    else cap.style.opacity = 0;
+  }
+  drawGrain(frame);
+  return true;
+};
+</script>
+</body></html>
