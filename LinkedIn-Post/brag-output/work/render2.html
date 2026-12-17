@@ -1,0 +1,401 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Asva × GPT-6.3 Astra v2</title>
+<script src="data2.js"></script>
+<script src="oa.js" onerror="window.OA_FRAMES={}"></script>
+<script src="clips.js" onerror="window.CLIP_FRAMES={}"></script>
+<style>
+  html,body{margin:0;background:#0b0c0d;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0c0d;color:#f1ebdf;font-family:'Segoe UI',sans-serif}
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .a{position:absolute}
+  .kick{font-family:Bahnschrift;font-weight:600;letter-spacing:.32em;color:#f2a33a;font-size:26px;text-transform:uppercase;white-space:nowrap}
+  .big{font-family:Bahnschrift;font-weight:700;white-space:nowrap;line-height:1}
+  .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .chip{display:inline-block;font-family:Bahnschrift;font-weight:600;font-size:32px;letter-spacing:.08em;padding:12px 26px;border:2px solid #f2a33a;border-radius:999px;color:#f1ebdf;background:rgba(11,12,13,.72);white-space:nowrap}
+  .tagbox{display:inline-block;font-family:Bahnschrift;font-weight:700;font-size:30px;letter-spacing:.06em;padding:10px 20px;border-radius:10px;background:#f2a33a;color:#111;white-space:nowrap}
+  #cap{position:absolute;left:0;right:0;bottom:60px;text-align:center;opacity:0;z-index:20}
+  #cap span{display:inline-block;max-width:1560px;font-family:'Segoe UI';font-weight:600;font-size:44px;line-height:1.25;color:#fbf7ef;background:rgba(8,9,10,.7);padding:12px 30px;border-radius:14px}
+  #grain{position:absolute;inset:0;width:1920px;height:1080px;opacity:.05;mix-blend-mode:overlay;pointer-events:none;z-index:30}
+  .src{position:absolute;left:48px;top:40px;font-size:22px;color:#e8e2d6;background:rgba(0,0,0,.55);padding:8px 16px;border-radius:8px;white-space:nowrap;z-index:5}
+  .src b{color:#f2a33a;font-family:Bahnschrift;letter-spacing:.2em;font-size:18px;margin-right:10px}
+  .mt{overflow:hidden;border-radius:12px;background:#111}.mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#15171a 0 30px,#191b1e 30px 60px);font-family:Bahnschrift;font-size:40px;color:#6b7075;letter-spacing:.1em}
+  /* design */
+  .card{position:absolute;top:236px;width:420px;height:280px;border-radius:16px;overflow:hidden;background:#222;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .card img{width:100%;height:100%;object-fit:cover}
+  .clabel{position:absolute;top:540px;width:420px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:26px;letter-spacing:.14em;color:#c9c3b8;white-space:nowrap}
+  .stamp{position:absolute;right:14px;top:14px;font-family:Bahnschrift;font-weight:700;font-size:28px;letter-spacing:.08em;padding:8px 16px;border-radius:10px;white-space:nowrap}
+  /* parts */
+  #explorer{position:absolute;left:560px;top:190px;width:800px;height:560px;border-radius:16px;background:#16181b;border:1px solid #2a2d31;box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden}
+  #explorer .hdr{height:56px;background:#1d2024;display:flex;align-items:center;padding:0 24px;gap:12px;font-size:22px;color:#a9afb5}
+  .file{height:62px;display:flex;align-items:center;gap:18px;padding:0 28px;font-family:'Segoe UI';font-size:28px;color:#d9d4ca;border-radius:10px;margin:6px 14px}
+  .file .ic{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-family:Bahnschrift;font-weight:700;color:#111}
+  .file .sz{margin-left:auto;color:#6f757b;font-size:22px}
+  #checker{position:absolute;inset:0;background-color:#2b2e32;background-image:linear-gradient(45deg,#36393d 25%,transparent 25%),linear-gradient(-45deg,#36393d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#36393d 75%),linear-gradient(-45deg,transparent 75%,#36393d 75%);background-size:60px 60px;background-position:0 0,0 30px,30px -30px,-30px 0}
+  #road{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+  #road img{position:absolute;top:0;height:1080px}
+  #sine{position:absolute;right:70px;top:110px;width:620px;height:250px;border-radius:16px;background:rgba(12,13,15,.82);border:1px solid #33363a}
+  /* code + chat */
+  #codebg{position:absolute;inset:0;font-family:Consolas,monospace;font-size:20px;line-height:26px;color:#5b6168;white-space:pre;padding-left:60px;overflow:hidden}
+  .stat{position:absolute;white-space:nowrap;text-align:center;width:560px}
+  .stat .v{font-family:Bahnschrift;font-weight:700;font-size:190px;line-height:.9;color:#f2a33a}
+  .stat .l{font-family:Bahnschrift;font-weight:600;font-size:34px;letter-spacing:.14em;color:#f1ebdf;margin-top:10px}
+  #bubble{position:absolute;left:260px;top:390px;width:1400px;border-radius:26px;background:#1c1f23;border:1px solid #2f3338;padding:40px 52px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+  #bubble .who{font-family:Bahnschrift;font-weight:600;font-size:26px;letter-spacing:.2em;color:#f2a33a;margin-bottom:18px}
+  #bubble .txt{font-family:'Segoe UI';font-size:54px;line-height:1.28;color:#f1ebdf;min-height:140px}
+  .src{font-size:28px;background:rgba(5,7,9,.80);padding:10px 18px}
+  .src b{font-size:22px}
+  #m-credit{top:42px;left:52px;bottom:auto}
+  #m-full{border-radius:0}
+  #apple{display:none;position:absolute;inset:0;pointer-events:none}
+  #apple .label{position:absolute;width:50%;text-align:center;top:181px;font:600 44px Bahnschrift;letter-spacing:0.12em}
+  #apple .line{position:absolute;left:956px;top:269px;width:8px;height:542px;background:#0b0c0d}
+  #m-g2 img{transform:scale(1.08)}
+</style></head>
+<body><div id="stage">
+
+  <!-- OpenAI clips (title, claim, whale) share one picture -->
+  <div class="scene" id="s-oa">
+    <img id="oa" class="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <div class="ph" id="oa-ph">OPENAI CLIP &middot; AWAITING SCREEN RECORDING</div>
+    <div class="src" id="oa-src"><b>SOURCE</b>OpenAI &middot; &ldquo;Introducing GPT-6.3 Astra&rdquo; (YouTube)</div>
+    <div class="a" id="oa-claim" style="left:72px;top:820px"><span class="tagbox">OPENAI&rsquo;S CLAIM</span></div>
+    <div class="a" id="oa-list" style="left:72px;top:600px">
+      <div class="chip" id="oa-t0" style="margin-bottom:16px">BEST VISUAL MODEL EVER</div><br>
+      <div class="chip" id="oa-t1" style="margin-bottom:16px">SEES MOTION</div><br>
+      <div class="chip" id="oa-t2">HEARS SOUND</div>
+    </div>
+  </div>
+
+  <!-- montage: the internet went wild -->
+  <div class="scene" id="s-mont">
+    <div class="a" id="m-grid" style="inset:0">
+      <div class="a mt" id="m-g0" style="left:16px;top:16px;width:936px;height:516px"><img class="cover"><div class="ph" style="font-size:24px">CLIP 1</div></div>
+      <div class="a mt" id="m-g1" style="left:968px;top:16px;width:936px;height:516px"><img class="cover"><div class="ph" style="font-size:24px">CLIP 2</div></div>
+      <div class="a mt" id="m-g2" style="left:16px;top:548px;width:936px;height:516px"><img class="cover"><div class="ph" style="font-size:24px">CLIP 3</div></div>
+      <div class="a mt" id="m-g3" style="left:968px;top:548px;width:936px;height:516px"><img class="cover"><div class="ph" style="font-size:24px">CLIP 5</div></div>
+    </div>
+    <div class="a mt" id="m-full" style="inset:0"><img class="cover"><div class="ph">CLIP</div></div>
+    <div class="a" id="m-wild" style="left:0;right:0;top:470px;text-align:center"><span class="tagbox" style="font-size:54px;padding:16px 34px">THE INTERNET WENT WILD</span></div>
+    <div id="apple"><div class="label">APPLE ORIGINAL</div><div class="label" style="left:50%;color:#f2a33a">ASTRA + C++</div><div class="line"></div></div>
+    <div class="src" id="m-credit"></div>
+  </div>
+
+  <!-- test -->
+  <div class="scene" id="s-test">
+    <div class="a" id="t-frame" style="left:800px;top:170px;width:1060px;height:707px;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.55)"><img id="t-img" class="cover" src="img/01-Original.jpg"></div>
+    <div class="a kick" id="t-kick" style="left:100px;top:392px">The test</div>
+    <div class="a big" id="t-l1" style="left:100px;top:444px;font-size:46px;font-weight:600;letter-spacing:.2em">ROYAL ENFIELD</div>
+    <div class="a big" id="t-l2" style="left:96px;top:502px;font-size:77px;font-variation-settings:'wdth' 75,'wght' 700">INTERCEPTOR 650</div>
+  </div>
+
+  <!-- design -->
+  <div class="scene" id="s-design">
+    <div class="a kick" id="d-kick" style="left:60px;top:150px">Step 1 &middot; the design rulebook</div>
+    <div class="card" id="d-c0" style="left:60px"><img src="img/02-Flat-bench.jpg"></div>
+    <div class="card" id="d-c1" style="left:520px"><img src="img/03-Oversized.jpg"><div class="stamp" id="d-x" style="background:#d2402f;color:#fff">&#10005; TOO BIG</div></div>
+    <div class="card" id="d-c2" style="left:980px"><img src="img/04-Reduced.jpg"></div>
+    <div class="card" id="d-c3" style="left:1440px"><img src="img/05-Final-V3.jpg"><div class="stamp" id="d-ok" style="background:#f2a33a;color:#111">&#10003; THE ONE</div></div>
+    <div class="clabel" id="d-l0" style="left:60px">REVISION 1</div>
+    <div class="clabel" id="d-l1" style="left:520px">REVISION 2</div>
+    <div class="clabel" id="d-l2" style="left:980px">REVISION 3</div>
+    <div class="clabel" id="d-l3" style="left:1440px">FINAL V3</div>
+    <div class="a" style="left:0;right:0;top:640px;text-align:center;white-space:nowrap">
+      <span class="chip" id="d-k0">FLAT CHESTNUT SEAT</span>&nbsp;&nbsp;<span class="chip" id="d-k1">+20% TYRE WIDTH</span>&nbsp;&nbsp;<span class="chip" id="d-k2">75% MATTE BLACK</span>
+    </div>
+  </div>
+
+  <!-- blender -->
+  <div class="scene" id="s-blender">
+    <div class="a" id="b-frame" style="left:640px;top:130px;width:1200px;height:835px;border-radius:18px;overflow:hidden;background:#2b2d30;box-shadow:0 30px 90px rgba(0,0,0,.55)">
+      <div style="height:54px;background:#303236;display:flex;align-items:center;padding:0 22px;gap:10px;font-size:22px;color:#b9bdc2"><span style="color:#f2a33a">&#9679;</span> Interceptor.blend</div>
+      <div style="position:absolute;top:54px;left:0;right:0;bottom:0;overflow:hidden"><img id="b-img" class="cover" src="img/06-Blender.jpg"></div>
+    </div>
+    <div class="a kick" id="b-kick" style="left:110px;top:300px">Step 2 &middot; 3D in Blender</div>
+    <div class="a big" id="b-n1" style="left:104px;top:350px;font-size:190px">0</div>
+    <div class="a kick" id="b-l1" style="left:112px;top:548px;color:#c9c3b8">Parts</div>
+    <div class="a big" id="b-n2" style="left:106px;top:610px;font-size:104px;color:#f2a33a">328,388</div>
+    <div class="a kick" id="b-l2" style="left:112px;top:722px;color:#c9c3b8">Triangles</div>
+  </div>
+
+  <!-- asva -->
+  <div class="scene" id="s-asva">
+    <img id="a-imgA" class="cover" src="img/05-Cubbon-Park.jpg">
+    <img id="a-f0" class="cover" src="img/03-Namma-Metro.jpg" style="opacity:0">
+    <img id="a-f1" class="cover" src="img/04-Vidhana-Soudha.jpg" style="opacity:0">
+    <img id="a-f2" class="cover" src="img/01-Indiranagar.jpg" style="opacity:0">
+    <div class="a" id="a-grad" style="inset:0;background:linear-gradient(90deg,rgba(8,9,10,.82) 0%,rgba(8,9,10,.55) 34%,rgba(8,9,10,0) 60%)"></div>
+    <div class="a" id="a-top" style="left:0;top:0;width:1920px;height:220px;opacity:0;background:linear-gradient(180deg,rgba(8,9,10,.75),rgba(8,9,10,0))"></div>
+    <div class="a kick" id="a-wk" style="left:80px;top:64px;opacity:0">Step 3 &middot; Bengaluru wallpapers &middot; Upscaled to 8K</div>
+    <div class="a" id="a-dev" style="left:118px;top:282px;font-family:'Nirmala UI';font-size:72px;color:#efe1c5">&#2309;&#2358;&#2381;&#2357;</div>
+    <svg class="a" id="a-logo" viewBox="0 0 680 180" style="left:104px;top:386px;width:620px;height:164px;overflow:visible"><g fill="#f1ebdf">
+      <g id="a-L0"><path fill-rule="evenodd" d="M10 161L25 156L92 12H96L162 156L176 161V165H111V161L129 157L110 115H55L37 156L58 161V165H10ZM60 105H106L83 53Z"/></g>
+      <g id="a-L1"><path d="M301 57H295C292 29 275 19 255 19C235 19 223 30 223 45C223 60 234 68 263 79C296 91 310 101 310 126C310 153 283 169 255 169C236 169 223 165 216 162L208 167H204V118H210C213 144 228 162 256 162C274 162 287 152 287 136C287 120 272 112 248 103C215 90 201 77 201 54C201 29 225 12 254 12C270 12 285 16 291 19L298 13H301Z"/></g>
+      <g id="a-L2"><path d="M334 17H404V21L385 25L432 129L477 26L455 21V17H506V21L488 26L425 169H420L351 25L334 21Z"/></g>
+      <g id="a-L3"><path transform="translate(493,0)" fill-rule="evenodd" d="M10 161L25 156L92 12H96L162 156L176 161V165H111V161L129 157L110 115H55L37 156L58 161V165H10ZM60 105H106L83 53Z"/></g></g></svg>
+    <div class="a" id="a-sub" style="left:122px;top:572px;font-family:Bahnschrift;font-weight:600;font-size:28px;letter-spacing:.42em;color:#e8dcc6;white-space:nowrap">INTERCEPTOR 650</div>
+    <div class="a kick" id="a-kick" style="left:122px;top:648px">Sanskrit for horse</div>
+    <div class="a big" id="a-ten" style="right:90px;top:120px;font-size:150px;color:#f2a33a;text-shadow:0 8px 40px rgba(0,0,0,.6);opacity:0">10/10</div>
+  </div>
+
+  <!-- ask -->
+  <div class="scene" id="s-ask">
+    <div class="a" id="k-vf" style="inset:110px 150px">
+      <div class="a" style="left:0;top:0;width:90px;height:90px;border-left:5px solid #f1ebdf;border-top:5px solid #f1ebdf"></div>
+      <div class="a" style="right:0;top:0;width:90px;height:90px;border-right:5px solid #f1ebdf;border-top:5px solid #f1ebdf"></div>
+      <div class="a" style="left:0;bottom:0;width:90px;height:90px;border-left:5px solid #f1ebdf;border-bottom:5px solid #f1ebdf"></div>
+      <div class="a" style="right:0;bottom:0;width:90px;height:90px;border-right:5px solid #f1ebdf;border-bottom:5px solid #f1ebdf"></div>
+      <div class="a" style="left:40px;top:34px;font-family:Bahnschrift;font-weight:700;font-size:34px"><span id="k-dot" style="color:#e3392b">&#9679;</span> REC</div>
+      <div class="a" id="k-tc" style="right:40px;top:34px;font-family:Consolas;font-size:32px">00:00:00:00</div>
+    </div>
+    <div class="a kick" id="k-kick" style="left:0;right:0;top:300px;text-align:center">The real test</div>
+    <div class="a big" id="k-title" style="left:0;right:0;top:350px;text-align:center;font-size:110px">Make me a film.</div>
+    <div class="a" id="k-quote" style="left:0;right:0;top:520px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:60px;color:#f2a33a;white-space:nowrap"></div>
+    <div class="a" id="k-who" style="left:0;right:0;top:612px;text-align:center;font-size:30px;color:#9aa0a6">&mdash; my exact prompt to GPT-6.3 Astra</div>
+  </div>
+
+  <!-- film + omg + split share the film picture -->
+  <div class="scene" id="s-film">
+    <div class="a" id="f-wrap" style="left:0;top:108px;width:1920px;height:864px;overflow:hidden"><img id="film" class="cover" src="film2/a001.jpg"></div>
+    <div class="a kick" id="f-label" style="left:60px;top:44px;color:#c9c3b8;font-size:22px">&#9654; Asva &middot; a film by GPT-6.3 Astra</div>
+    <div class="a big" id="o-1" style="left:1060px;top:360px;font-size:130px;text-shadow:0 6px 40px rgba(0,0,0,.8)">Wait.</div>
+    <div class="a big" id="o-2" style="left:1060px;top:520px;font-size:120px;color:#f2a33a;text-shadow:0 6px 40px rgba(0,0,0,.8)">What is this?</div>
+  </div>
+  <div class="scene" id="s-split">
+    <div class="a" style="left:40px;top:250px;width:900px;height:506px;border-radius:16px;overflow:hidden;background:#111"><img id="sp-l" class="cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div class="ph" id="sp-ph" style="font-size:26px">OPENAI CLIP</div></div>
+    <div class="a" style="left:980px;top:250px;width:900px;height:506px;border-radius:16px;overflow:hidden;background:#111"><img id="sp-r" class="cover" src="film2/a001.jpg"></div>
+    <div class="a kick" id="sp-kl" style="left:40px;top:196px;color:#f1ebdf">OpenAI&rsquo;s launch film</div>
+    <div class="a kick" id="sp-kr" style="left:980px;top:196px">My film</div>
+    <div class="a big" id="sp-t" style="left:0;right:0;top:806px;text-align:center;font-size:64px;letter-spacing:.04em">SAME MODEL. <span style="color:#f2a33a">SAME PROMISE.</span></div>
+  </div>
+
+  <!-- parts: taking the shot apart -->
+  <div class="scene" id="s-parts">
+    <div id="checker"></div>
+    <div id="road"><img id="rd0" src="parts/lane.jpg"><img id="rd1" src="parts/lane.jpg"><img id="rd2" src="parts/lane.jpg"><img id="rd3" src="parts/lane.jpg"></div>
+    <img id="rider" class="a" src="parts/track.png" style="left:600px;top:250px;height:700px;transform-origin:50% 90%">
+    <div id="explorer">
+      <div class="hdr"><span style="color:#f2a33a">&#128193;</span> Asva &rsaquo; Production &rsaquo; work</div>
+      <div class="file" id="fl0"><span class="ic" style="background:#7fb2ff">PNG</span>track.png<span class="sz">rider</span></div>
+      <div class="file" id="fl1"><span class="ic" style="background:#7fb2ff">PNG</span>approach.png<span class="sz">rider</span></div>
+      <div class="file" id="fl2"><span class="ic" style="background:#7fb2ff">PNG</span>lane.png<span class="sz">road</span></div>
+      <div class="file" id="fl3"><span class="ic" style="background:#f2a33a">C++</span>camera.cpp<span class="sz">362 lines</span></div>
+      <div class="file" id="fl4"><span class="ic" style="background:#9be29b">JS</span>engine.cjs<span class="sz">engine sound</span></div>
+      <div class="file" id="fl5"><span class="ic" style="background:#9be29b">JS</span>score.cjs<span class="sz">music</span></div>
+    </div>
+    <div class="a" id="p-l1" style="left:72px;top:150px"><span class="tagbox">track.png &nbsp;=&nbsp; ONE STILL IMAGE</span></div>
+    <div class="a" id="p-l2" style="left:72px;top:226px"><span class="tagbox">lane.png &nbsp;=&nbsp; ONE STILL PHOTO, SLID SIDEWAYS</span></div>
+    <div class="a" id="p-l3" style="left:72px;top:302px"><span class="tagbox">&ldquo;RIDING&rdquo; &nbsp;=&nbsp; A SINE WAVE</span></div>
+    <canvas id="sine" width="620" height="250"></canvas>
+    <div class="a big" id="p-eq" style="right:70px;top:380px;width:620px;text-align:center;font-size:76px;color:#f1ebdf;text-shadow:0 6px 30px rgba(0,0,0,.7)">= the film.</div>
+  </div>
+
+  <!-- code -->
+  <div class="scene" id="s-code">
+    <div id="codebg"><div id="codetxt"></div></div>
+    <div class="a" style="inset:0;background:radial-gradient(circle at 50% 50%,rgba(11,12,13,.55),rgba(11,12,13,.92))"></div>
+    <div class="stat" id="c-s0" style="left:60px;top:300px"><div class="v">0</div><div class="l">VIDEO MODELS</div></div>
+    <div class="stat" id="c-s1" style="left:680px;top:300px"><div class="v">0</div><div class="l">CREDITS SPENT</div></div>
+    <div class="stat" id="c-s2" style="left:1300px;top:300px"><div class="v">360+</div><div class="l">LINES OF C++ TO FAKE IT</div></div>
+  </div>
+
+  <!-- admit -->
+  <div class="scene" id="s-admit">
+    <div class="a kick" id="ad-k" style="left:260px;top:300px">When I called it out</div>
+    <div id="bubble"><div class="who">GPT-6.3 ASTRA</div><div class="txt" id="ad-txt"></div></div>
+  </div>
+
+  <!-- verdict -->
+  <div class="scene" id="s-verdict">
+    <img id="v-img" class="cover" src="img/04-Vidhana-Soudha.jpg">
+    <div class="a" style="inset:0;background:linear-gradient(15deg,rgba(8,9,10,.92) 0%,rgba(8,9,10,.6) 40%,rgba(8,9,10,0) 64%)"></div>
+    <div class="a kick" id="v-k" style="left:120px;top:470px">The verdict</div>
+    <div class="a big" id="v-1" style="left:116px;top:520px;font-size:60px">Stunning stills <span style="color:#f2a33a">&#10003;</span></div>
+    <div class="a big" id="v-2" style="left:116px;top:600px;font-size:60px">A cartoon film <span style="color:#e3392b">&#10005;</span></div>
+    <div class="a big" id="v-3" style="left:116px;top:710px;font-size:76px;line-height:1.08">Truly&hellip; the best output<br>from <span style="color:#f2a33a">GPT-6.3 Astra.</span></div>
+  </div>
+
+  <!-- lesson -->
+  <div class="scene" id="s-lesson">
+    <div class="a kick" id="l-k" style="left:0;right:0;top:330px;text-align:center">The lesson</div>
+    <div class="a big" id="l-1" style="left:0;right:0;top:390px;text-align:center;font-size:110px">AI rarely says <span style="color:#f2a33a">&ldquo;I can&rsquo;t.&rdquo;</span></div>
+    <div class="a" id="l-2" style="left:0;right:0;top:540px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:60px;color:#e8dcc6">Always check how it got there.</div>
+    <div class="a" id="l-3" style="left:0;right:0;top:880px;text-align:center;font-family:Bahnschrift;font-weight:600;font-size:24px;letter-spacing:.36em;color:#8b8f94">ASVA &middot; ROYAL ENFIELD INTERCEPTOR 650 &middot; BENGALURU</div>
+  </div>
+
+  <div id="cap"><span id="captext"></span></div>
+  <canvas id="grain" width="480" height="270"></canvas>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const S = Object.fromEntries(TL.scenes.map((s) => [s.name, s]));
+const cue = (n, i) => S[n].cues[i].a;
+function alphaOf(s, t, fin = 0.16, fout = 0.16) { if (t < s.start - 1e-6 || t >= s.end) return 0; let a = 1; if (fin > 0) a = Math.min(a, lin(t, s.start, s.start + fin)); if (fout > 0) a = Math.min(a, 1 - lin(t, s.end - fout, s.end)); return a; }
+function show(el, o) { el.style.opacity = o; el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; }
+function rise(el, t, at, dur = 0.5, dy = 26, blur = 5) { const p = eo(lin(t, at, at + dur)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = blur && p < 1 ? `blur(${(1 - p) * blur}px)` : 'none'; return p; }
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+const gctx = $('grain').getContext('2d'), gimg = gctx.createImageData(480, 270);
+function drawGrain(frame) { const r = rng(frame * 2654435761 + 1); const d = gimg.data; for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+$('codetxt').textContent = CODE.map((l, i) => String(i + 1).padStart(3, ' ') + '  ' + l).join('\n');
+
+// frame sources
+const OAF = window.OA_FRAMES || {};
+const oaSrc = (clip, k) => `oa/${clip}/f${String(k).padStart(4, '0')}.jpg`;
+const filmA = 132, filmB = 66;
+const filmSrc = (i) => (i < filmA ? `film2/a${String(i + 1).padStart(3, '0')}.jpg` : `film2/b${String(Math.min(filmB, i - filmA + 1)).padStart(3, '0')}.jpg`);
+window.ready = (async () => {
+  const list = [...document.images].map((im) => im.decode().catch(() => {}));
+  await Promise.all(list); await document.fonts.ready; return true;
+})();
+const setSrc = async (img, src) => { if (img.dataset.src !== src) { img.src = src; img.dataset.src = src; await img.decode(); } };
+
+window.renderAt = async (t, frame = 0, poster = false) => {
+  const waits = [];
+  // ---------- OpenAI clips ----------
+  { const st = S.oa_title, sc = S.oa_claim, sw = S.oa_whale;
+    const a = Math.max(alphaOf(st, t, 0.23, 0), alphaOf(sc, t, 0, 0), alphaOf(sw, t, 0, 0.16)); show($('s-oa'), a);
+    if (a > 0) {
+      const s = t < sc.start ? st : t < sw.start ? sc : sw;
+      const key = s === st ? 'title' : s === sc ? 'claim' : 'whale';
+      const n = OAF[key] || 0;
+      $('oa-ph').style.display = n ? 'none' : 'flex';
+      if (n) waits.push(setSrc($('oa'), oaSrc(key, clamp(Math.floor((t - s.start) * 30 + 1e-5) + 1, 1, n))));
+      $('oa-src').style.opacity = lin(t, st.start + 0.3, st.start + 0.8);
+      const cp = s === sc ? eo(lin(t, sc.start + 0.4, sc.start + 0.9)) : 0; $('oa-claim').style.opacity = cp; $('oa-claim').style.transform = `translateX(${(1 - cp) * -30}px)`;
+      for (let i = 0; i < 3; i++) { const el = $('oa-t' + i); if (s !== sw) { el.style.opacity = 0; continue; } rise(el, t, cue('oa_whale', 3 + i) - 0.05, 0.4, 16, 0); }
+    } }
+  // ---------- montage ----------
+  { const s = S.mont || S.montage, a = alphaOf(s, t); show($('s-mont'), a);
+    if (a > 0) {
+      const CF = window.CLIP_FRAMES || {}, c = (i) => cue('montage', i);
+      const frameOf = (id, t0) => { const n = CF[id] || 0; return n ? `clips/${id}/f${String(1 + clamp(Math.floor((t - t0) * 30 + 1e-5),0,n-1)).padStart(4, '0')}.jpg` : null; };
+      const setTile = (el, id, t0) => { const f = frameOf(id, t0); el.querySelector('.ph').style.display = f ? 'none' : 'flex'; if (!f) el.querySelector('.ph').textContent = 'CLIP ' + id.slice(1) + ' \u00B7 AWAITING RECORDING'; else waits.push(setSrc(el.querySelector('img'), f)); };
+      const grid = t < c(1) - 0.05;
+      $('m-grid').style.visibility = grid ? 'visible' : 'hidden'; $('m-full').style.visibility = grid ? 'hidden' : 'visible';
+      if (grid) ['raceGrid', 'palaceGrid', 'c3', 'c5'].forEach((id, i) => { const el = $('m-g' + i), p = eo(lin(t, s.start + 0.05 + i * 0.09, s.start + 0.34 + i * 0.09)); el.style.opacity = p; el.style.transform = `scale(${0.92 + 0.08 * p})`; setTile(el, id, s.start); });
+      const phases = [[c(1) - 0.05, 'c1', 'Racing game by Pietro Schirano'], [c(1) + 0.8, 'c4', 'Aftershock by Matt Shumer'], [c(2) - 0.05, 'c2', 'Crystal Palace in Blender by Thomas Ricouard'], [c(3) + 0.06, 'c3', 'Apple footage rebuilt in C++ by Peter Gostev']];
+      let cur = null; for (const p of phases) if (t >= p[0]) cur = p;
+      const apple = !grid && cur && cur[1] === 'c3';
+      $('apple').style.display = apple ? 'block' : 'none';
+      if (!grid && cur) { setTile($('m-full'), cur[1], cur[0]); $('m-full').style.transform = apple ? 'none' : `scale(${1.04 - 0.04 * eo(lin(t, cur[0], cur[0] + 0.5))})`; }
+      const w = eo(lin(t, c(0), c(0) + 0.35)) * (1 - lin(t, c(1) - 0.2, c(1) - 0.05)); $('m-wild').style.opacity = w; $('m-wild').style.transform = `scale(${1.2 - 0.2 * eo(lin(t, c(0), c(0) + 0.35))})`;
+      $('m-credit').innerHTML = grid ? '<b>VIA</b>The Cutting Edge School &middot; Vaibhav Sisinty (YouTube)' : cur ? '<b>VIA</b>' + cur[2] + ' &middot; The Cutting Edge School (YouTube)' : ''; $('m-credit').style.opacity = 1;
+    } }
+  // ---------- test ----------
+  { const s = S.test, a = alphaOf(s, t); show($('s-test'), a);
+    if (a > 0) { const p = eio(lin(t, s.start + 0.1, s.start + 0.8)); $('t-frame').style.clipPath = `inset(0 0 0 ${(1 - p) * 100}% round 20px)`; $('t-img').style.transform = `scale(${1.1 - 0.08 * lin(t, s.start, s.end)})`;
+      rise($('t-kick'), t, s.start + 0.1, 0.45); rise($('t-l1'), t, cue('test', 1) - 0.1, 0.5); rise($('t-l2'), t, cue('test', 1) + 0.1, 0.55, 30, 8); } }
+  // ---------- design ----------
+  { const s = S.design, a = alphaOf(s, t); show($('s-design'), a);
+    if (a > 0) {
+      rise($('d-kick'), t, s.start + 0.05, 0.4);
+      const win = cue('design', 5) + 1.2;
+      for (let i = 0; i < 4; i++) { const at = cue('design', 1) + i * 0.25, p = eo(lin(t, at, at + 0.5)), c = $('d-c' + i), l = $('d-l' + i), sel = eio(lin(t, win, win + 0.5));
+        const dim = i === 3 ? 1 : 1 - 0.62 * sel, scl = i === 3 ? 1 + 0.1 * sel : 1;
+        c.style.opacity = p * dim; l.style.opacity = p * dim; c.style.transform = `translateY(${(1 - p) * 40 - (i === 3 ? 18 * sel : 0)}px) scale(${scl})`;
+        c.style.boxShadow = i === 3 && sel > 0 ? `0 0 0 ${4 * sel}px #f2a33a, 0 24px 70px rgba(242,163,58,${0.35 * sel})` : '0 18px 50px rgba(0,0,0,.45)'; l.style.color = i === 3 && sel > 0.5 ? '#f2a33a' : '#c9c3b8'; }
+      const xp = eo(lin(t, cue('design', 3) + 0.3, cue('design', 3) + 0.55)); $('d-x').style.opacity = xp; $('d-x').style.transform = `scale(${1.4 - 0.4 * xp}) rotate(-6deg)`;
+      const op = eo(lin(t, win + 0.25, win + 0.5)); $('d-ok').style.opacity = op; $('d-ok').style.transform = `scale(${1.4 - 0.4 * op}) rotate(4deg)`;
+      for (let i = 0; i < 3; i++) rise($('d-k' + i), t, cue('design', i + 2) - 0.05, 0.4, 20, 0);
+    } }
+  // ---------- blender ----------
+  { const s = S.blender, a = alphaOf(s, t); show($('s-blender'), a);
+    if (a > 0) { const p = eo(lin(t, s.start, s.start + 0.6)); $('b-frame').style.opacity = p; $('b-frame').style.transform = `translateY(${(1 - p) * 40}px)`;
+      $('b-img').style.transform = `scale(${1.02 + 0.07 * lin(t, s.start, s.end)}) translateX(${-14 * lin(t, s.start, s.end)}px)`;
+      rise($('b-kick'), t, s.start + 0.2, 0.45); const c0 = s.start + 0.6, c1 = cue('blender', 1) + 1.0;
+      rise($('b-n1'), t, c0, 0.4, 20, 0); rise($('b-l1'), t, c0 + 0.1, 0.4, 14, 0); $('b-n1').textContent = String(Math.round(535 * eo(lin(t, c0, c1))));
+      rise($('b-n2'), t, cue('blender', 1) + 0.2, 0.45, 20, 0); rise($('b-l2'), t, cue('blender', 1) + 0.3, 0.45, 14, 0); } }
+  // ---------- asva ----------
+  { const s = S.asva, a = alphaOf(s, t); show($('s-asva'), a);
+    if (a > 0) {
+      const flips = [s.start + 3.75, s.start + 5.0, s.start + 6.25];
+      $('a-imgA').style.transform = `scale(${1.12 - 0.07 * lin(t, s.start, s.end)})`;
+      flips.forEach((f, i) => { const im = $('a-f' + i); im.style.opacity = lin(t, f, f + 0.08); im.style.transform = `scale(${1.1 - 0.06 * lin(t, f, f + 1.4)})`; });
+      const out = 1 - lin(t, flips[0] - 0.12, flips[0]);
+      const c0 = cue('asva', 0); rise($('a-dev'), t, c0 + 0.05, 0.5);
+      for (let i = 0; i < 4; i++) { const g = $('a-L' + i), p = eo(lin(t, c0 + 0.15 + i * 0.09, c0 + 0.65 + i * 0.09)); g.style.opacity = p; g.style.transform = `translateY(${(1 - p) * 30}px)`; }
+      rise($('a-sub'), t, c0 + 0.6, 0.5, 12, 0); rise($('a-kick'), t, cue('asva', 1) - 0.05, 0.4);
+      ['a-dev', 'a-logo', 'a-sub', 'a-kick'].forEach((id) => { $(id).style.opacity = (id === 'a-logo' ? 1 : +$(id).style.opacity) * out; $(id).style.visibility = out > 0 ? 'visible' : 'hidden'; });
+      $('a-grad').style.opacity = out; $('a-top').style.opacity = lin(t, flips[0], flips[0] + 0.1); $('a-wk').style.opacity = lin(t, flips[0], flips[0] + 0.1);
+      const tp = eo(lin(t, cue('asva', 4) - 0.05, cue('asva', 4) + 0.3)); $('a-ten').style.opacity = tp; $('a-ten').style.transform = `scale(${1.5 - 0.5 * tp}) rotate(-4deg)`;
+    } }
+  // ---------- ask ----------
+  { const s = S.ask, a = alphaOf(s, t); show($('s-ask'), a);
+    if (a > 0) { const el = t - s.start; $('k-dot').style.opacity = (Math.floor(el * 2) % 2) ? 0.15 : 1; const f = Math.floor(el * 30), sec = Math.floor(el); $('k-tc').textContent = `00:00:${String(sec).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
+      rise($('k-kick'), t, cue('ask', 0) - 0.05, 0.4); rise($('k-title'), t, cue('ask', 2) - 0.05, 0.5, 30, 8);
+      const Q = '“I want it to be a real video shot on a camera.”', q0 = cue('ask', 3) + 1.3, n = Math.floor(Q.length * lin(t, q0, q0 + 1.7));
+      $('k-quote').textContent = Q.slice(0, n) + (n > 0 && n < Q.length && Math.floor(el * 4) % 2 ? '|' : ''); rise($('k-who'), t, q0 + 1.9, 0.45, 10, 0); } }
+  // ---------- film / omg ----------
+  { const sf = S.film, so = S.omg, a = Math.max(alphaOf(sf, t, 0.16, 0), alphaOf(so, t, 0, 0.16)); show($('s-film'), a);
+    if (a > 0) { const inFilm = t < so.start; const idx = inFilm ? clamp(Math.floor((t - sf.start) * 30 + 1e-5), 0, filmA + filmB - 1) : filmA + filmB - 1;
+      waits.push(setSrc($('film'), filmSrc(idx)));
+      const z = inFilm ? 0 : eio(lin(t, so.start + 0.05, so.start + 1.4));
+      $('film').style.transformOrigin = '40% 52%'; $('film').style.transform = `scale(${1 + 1.0 * z})`; $('film').style.filter = `saturate(${1 - 0.65 * z}) brightness(${1 - 0.45 * z})`;
+      $('f-label').style.opacity = inFilm ? 0.9 * eo(lin(t, sf.start + 0.2, sf.start + 0.6)) : 0.9 * (1 - lin(t, so.start, so.start + 0.3));
+      if (inFilm) { $('o-1').style.opacity = 0; $('o-2').style.opacity = 0; } else { rise($('o-1'), t, cue('omg', 0) + 0.02, 0.3, 20, 6); rise($('o-2'), t, cue('omg', 1) + 0.02, 0.3, 20, 6); } } }
+  // ---------- split ----------
+  { const s = S.split, a = alphaOf(s, t); show($('s-split'), a);
+    if (a > 0) { const el = t - s.start, n = OAF.whale || 0;
+      $('sp-ph').style.display = n ? 'none' : 'flex';
+      if (n) { const k = Math.min(n, 59 + Math.round(el * 30)); waits.push(setSrc($('sp-l'), oaSrc('whale', k))); }
+      const riderFrame = 76 + Math.floor(el * 30 + 1e-5) % 55;
+      waits.push(setSrc($('sp-r'), filmSrc(riderFrame)));
+      rise($('sp-kl'), t, cue('split', 0) - 0.05, 0.4); rise($('sp-kr'), t, cue('split', 1) - 0.05, 0.4);
+      rise($('sp-t'), t, cue('split', 2) - 0.05, 0.45, 20, 4); } }
+  // ---------- parts ----------
+  { const s = S.parts, a = alphaOf(s, t); show($('s-parts'), a);
+    if (a > 0) {
+      const c = (i) => cue('parts', i);
+      const exIn = eo(lin(t, s.start + 0.1, s.start + 0.6)), exOut = eio(lin(t, c(1) - 0.35, c(1)));
+      $('explorer').style.opacity = exIn * (1 - exOut); $('explorer').style.transform = `translateY(${(1 - exIn) * 30}px) scale(${1 - 0.1 * exOut})`;
+      for (let i = 0; i < 6; i++) $('fl' + i).style.background = i === 0 && t > c(0) + 1.1 ? 'rgba(242,163,58,.22)' : i === 2 && t > c(0) + 1.4 ? 'rgba(242,163,58,.12)' : 'transparent';
+      const rIn = eo(lin(t, c(1) - 0.1, c(1) + 0.5));
+      const roadIn = eo(lin(t, c(3) - 0.1, c(3) + 0.5));
+      const bob = eo(lin(t, c(5), c(5) + 0.6));
+      const ph = (t - c(5)) * 8;
+      const dy = bob * 14 * Math.sin(ph), rot = bob * 0.9 * Math.sin(ph * 0.6 + 1);
+      $('rider').style.opacity = rIn; $('rider').style.left = `${600 - 220 * roadIn}px`;
+      $('rider').style.transform = `translateY(${(1 - rIn) * 60 + dy}px) scale(${0.9 + 0.1 * rIn}) rotate(${rot}deg)`;
+      // road: a still photo sliding sideways, smeared
+      const W = 1080 * 2172 / 724, x = -(((t - c(3)) * 1100) % W + W) % W;
+      $('road').style.opacity = roadIn;
+      [0, 1, 2, 3].forEach((k) => { const im = $('rd' + k); const off = k < 2 ? 0 : 26; im.style.left = `${x + (k % 2) * W - off}px`; im.style.width = `${W}px`; im.style.opacity = k < 2 ? 1 : 0.35; im.style.filter = 'blur(3px)'; });
+      $('checker').style.opacity = 1 - roadIn;
+      rise($('p-l1'), t, c(2) - 0.05, 0.4, 14, 0); rise($('p-l2'), t, c(4) - 0.05, 0.4, 14, 0); rise($('p-l3'), t, c(6) - 0.05, 0.4, 14, 0);
+      // sine panel
+      const sp = eo(lin(t, c(5) + 0.1, c(5) + 0.5)); $('sine').style.opacity = sp;
+      if (sp > 0) { const g = $('sine').getContext('2d'); g.clearRect(0, 0, 620, 250); g.strokeStyle = '#3a3e43'; g.lineWidth = 1; g.beginPath(); g.moveTo(20, 140); g.lineTo(600, 140); g.stroke();
+        g.strokeStyle = '#f2a33a'; g.lineWidth = 4; g.beginPath(); for (let px = 20; px <= 600; px += 3) { const tt = ph - (520 - px) / 60; const y = 140 - 70 * Math.sin(tt); px === 20 ? g.moveTo(px, y) : g.lineTo(px, y); } g.stroke();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(520, 140 - 70 * Math.sin(ph), 10, 0, 6.283); g.fill();
+        g.fillStyle = '#e8e2d6'; g.font = '600 30px Consolas'; g.fillText('2.8f*sinf(time*8.f)', 24, 46); g.fillStyle = '#d0d3d7'; g.font = '24px Segoe UI'; g.fillText('camera.cpp  ·  line 205  ·  motion enlarged', 24, 232); }
+      rise($('p-eq'), t, c(6) + 2.6, 0.5, 16, 4);
+    } }
+  // ---------- code ----------
+  { const s = S.code, a = alphaOf(s, t); show($('s-code'), a);
+    if (a > 0) { $('codetxt').style.transform = `translateY(${-lin(t, s.start, s.end) * 6200}px)`; for (let i = 0; i < 3; i++) rise($('c-s' + i), t, cue('code', i) - 0.05, 0.45, 30, 6); } }
+  // ---------- admit ----------
+  { const s = S.admit, a = alphaOf(s, t); show($('s-admit'), a);
+    if (a > 0) { rise($('ad-k'), t, cue('admit', 0), 0.4); const b = eo(lin(t, cue('admit', 1) - 0.4, cue('admit', 1))); $('bubble').style.opacity = b; $('bubble').style.transform = `translateY(${(1 - b) * 30}px)`;
+      const Q = 'I should have said clearly I couldn’t make it look like real camera footage before I made that substitution.', v = TL.vo.find((x) => x.id === 'v16b'), n = Math.floor(Q.length * lin(t, v.at, v.at + v.dur));
+      $('ad-txt').textContent = Q.slice(0, n); } }
+  // ---------- verdict ----------
+  { const s = S.verdict, a = alphaOf(s, t); show($('s-verdict'), a);
+    if (a > 0) { $('v-img').style.transform = `scale(${1.04 + 0.05 * lin(t, s.start, s.end)})`; rise($('v-k'), t, cue('verdict', 0) - 0.05, 0.4);
+      rise($('v-1'), t, cue('verdict', 1) - 0.05, 0.4, 20, 0); rise($('v-2'), t, cue('verdict', 2) - 0.05, 0.4, 20, 0); rise($('v-3'), t, cue('verdict', 3) + 0.05, 0.5, 24, 6); } }
+  // ---------- lesson ----------
+  { const s = S.lesson, a = alphaOf(s, t, 0.2, 0.6); show($('s-lesson'), a);
+    if (a > 0) { rise($('l-k'), t, cue('lesson', 0) - 0.05, 0.4); rise($('l-1'), t, cue('lesson', 1) - 0.05, 0.5, 24, 6); rise($('l-2'), t, cue('lesson', 2) - 0.05, 0.5, 18, 0); rise($('l-3'), t, cue('lesson', 2) + 2.2, 0.6, 10, 0); } }
+  // ---------- captions ----------
+  { const hideScene = new Set(['omg', 'verdict', 'lesson']); let cur = null;
+    for (let i = 0; i < TL.captions.length; i++) { const c = TL.captions[i], nx = TL.captions[i + 1], sc = S[c.scene]; const end = Math.min(c.b + 0.35, nx ? nx.a : 1e9, sc.end - 0.05); if (t >= c.a - 0.04 && t < end) { cur = { ...c, end }; break; } }
+    const cap = $('cap');
+    if (cur && !hideScene.has(cur.scene) && cur.id !== 'v16b' && !poster) { $('captext').textContent = cur.text; cap.style.opacity = Math.min(lin(t, cur.a - 0.04, cur.a + 0.06), 1 - lin(t, cur.end - 0.08, cur.end)); } else cap.style.opacity = 0; }
+  drawGrain(frame);
+  await Promise.all(waits);
+  return true;
+};
+</script>
+</body></html>
