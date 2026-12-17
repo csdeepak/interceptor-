@@ -1,0 +1,18 @@
+// v2 soundtrack. Built by: cat audio2-head.txt <helpers from audio.cjs> audio2-body.txt > audio2.cjs
+// Continuous OpenAI excerpt (work/oa/launch.wav) -> F#m intro -> Astra's score (exactly the 30 s act)
+// -> ticking build -> the film's own score+engine -> tape stop -> user's heartbreak track (kick on the teardown).
+const fs = require('fs');
+const path = require('path');
+const W = __dirname;
+const TL = JSON.parse(fs.readFileSync(path.join(W, 'timeline2.json'), 'utf8'));
+const R = 48000, TAU = 2 * Math.PI, B = TL.beat;
+const TOTAL = TL.total + 0.25, N = Math.ceil(TOTAL * R);
+const sc = (n) => TL.scenes.find((s) => s.name === n);
+const cue = (n, i) => sc(n).cues[i].a;
+const stereo = () => [new Float32Array(N), new Float32Array(N)];
+const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+let seed = 650650;
+const rnd = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; };
+const noise = () => 2 * rnd() - 1;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const WORK = path.join(W, '../../../Asva-2026-12-16/Production/work');
