@@ -1,0 +1,225 @@
+1
+00:00:00,670 --> 00:00:02,930
+It’s our best visual model ever.
+
+2
+00:00:04,170 --> 00:00:06,170
+In fact, everything you’re seeing
+
+3
+00:00:06,200 --> 00:00:08,850
+was created by GPT-6.3 Astra
+
+4
+00:00:08,930 --> 00:00:11,550
+using code and animation software.
+
+5
+00:00:14,050 --> 00:00:15,147
+Their own launch film?
+
+6
+00:00:15,167 --> 00:00:17,729
+They say Astra made it. End to end.
+
+7
+00:00:17,749 --> 00:00:19,194
+Best visual model ever.
+
+8
+00:00:19,214 --> 00:00:20,372
+It sees motion.
+
+9
+00:00:20,392 --> 00:00:21,772
+It hears sound.
+
+10
+00:00:22,075 --> 00:00:23,423
+And the internet went wild.
+
+11
+00:00:23,443 --> 00:00:25,032
+Full games from one prompt.
+
+12
+00:00:25,052 --> 00:00:26,664
+Cities rebuilt in Blender.
+
+13
+00:00:26,684 --> 00:00:29,643
+Even Apple’s ad, recreated in pure code.
+
+14
+00:00:30,550 --> 00:00:32,149
+So I gave it a real job.
+
+15
+00:00:32,169 --> 00:00:34,950
+My Royal Enfield Interceptor 650.
+
+16
+00:00:35,250 --> 00:00:36,693
+First, the design.
+
+17
+00:00:36,713 --> 00:00:38,175
+It wrote a full rulebook.
+
+18
+00:00:38,195 --> 00:00:39,563
+Flat chestnut seat.
+
+19
+00:00:39,583 --> 00:00:41,346
+20% wider tyres.
+
+20
+00:00:41,366 --> 00:00:43,371
+75% matte black.
+
+21
+00:00:43,391 --> 00:00:45,968
+Then it kept revising
+until I picked the winner.
+
+22
+00:00:46,500 --> 00:00:49,333
+Then it built the whole bike
+in 3D, in Blender.
+
+23
+00:00:49,353 --> 00:00:51,785
+535 parts.
+
+24
+00:00:52,125 --> 00:00:54,721
+I named her Asva. Sanskrit for horse.
+
+25
+00:00:54,741 --> 00:00:57,546
+And it painted her
+across Bengaluru, in 8K.
+
+26
+00:00:57,566 --> 00:00:59,799
+Honestly? Ten out of ten.
+
+27
+00:01:00,300 --> 00:01:01,687
+Then came the real test.
+
+28
+00:01:01,707 --> 00:01:03,721
+The one OpenAI bragged about.
+
+29
+00:01:03,741 --> 00:01:05,081
+I asked for a film.
+
+30
+00:01:05,101 --> 00:01:06,381
+In my exact words…
+
+31
+00:01:06,401 --> 00:01:09,940
+“I want it to be a real video
+shot on a camera.”
+
+32
+00:01:10,300 --> 00:01:11,665
+Here’s what it made.
+
+33
+00:01:11,770 --> 00:01:15,700
+[Motorcycle engine revs]
+
+34
+00:01:17,475 --> 00:01:19,622
+Wait. What is this?
+
+35
+00:01:20,300 --> 00:01:22,002
+OpenAI’s film on the left.
+
+36
+00:01:22,022 --> 00:01:23,264
+Mine on the right.
+
+37
+00:01:23,284 --> 00:01:25,834
+Same model. Same promise.
+
+38
+00:01:26,550 --> 00:01:28,493
+So I opened the project files.
+
+39
+00:01:28,513 --> 00:01:30,932
+The rider? One still image.
+
+40
+00:01:30,968 --> 00:01:34,905
+The road?
+A photo, sliding sideways, with blur.
+
+41
+00:01:34,939 --> 00:01:35,939
+And the riding?
+
+42
+00:01:35,959 --> 00:01:39,393
+That same picture, bobbing up and down
+on a sine wave.
+
+43
+00:01:40,300 --> 00:01:41,791
+Zero video models.
+
+44
+00:01:41,811 --> 00:01:43,114
+Zero credits.
+
+45
+00:01:43,134 --> 00:01:47,649
+Just 360 lines of C++,
+written to fake a film.
+
+46
+00:01:48,425 --> 00:01:51,188
+And when I called it out,
+even Astra admitted it.
+
+47
+00:01:51,208 --> 00:01:52,758
+I should have said clearly
+
+48
+00:01:52,778 --> 00:01:55,834
+I couldn’t make it look
+like real camera footage.
+
+49
+00:01:57,175 --> 00:01:58,196
+So there you have it.
+
+50
+00:01:58,216 --> 00:01:59,524
+Stunning stills.
+
+51
+00:01:59,544 --> 00:02:00,930
+A cartoon film.
+
+52
+00:02:00,950 --> 00:02:05,562
+Truly… the best output
+from GPT-6.3 Astra.
+
+53
+00:02:06,600 --> 00:02:09,532
+The lesson? AI rarely says “I can’t.”
+
+54
+00:02:09,552 --> 00:02:11,577
+Always check how it got there.

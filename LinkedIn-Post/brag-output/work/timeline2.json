@@ -1,0 +1,1007 @@
+{
+ "fps": 30,
+ "total": 133.75,
+ "beat": 0.625,
+ "scenes": [
+  {
+   "name": "oa_title",
+   "start": 0,
+   "end": 4.1000000000000005,
+   "cues": [],
+   "clip": {
+    "from": 3.3,
+    "to": 7.4
+   }
+  },
+  {
+   "name": "oa_claim",
+   "start": 4.1000000000000005,
+   "end": 13.7,
+   "cues": [],
+   "clip": {
+    "from": 10.6,
+    "to": 20.2
+   }
+  },
+  {
+   "name": "oa_whale",
+   "start": 13.7,
+   "end": 21.875,
+   "cues": [
+    {
+     "a": 14.05,
+     "b": 15.217,
+     "text": "Their own launch film?",
+     "id": "v02"
+    },
+    {
+     "a": 15.167,
+     "b": 16.693,
+     "text": "They say Astra made it.",
+     "id": "v02"
+    },
+    {
+     "a": 16.693,
+     "b": 17.558,
+     "text": "End to end.",
+     "id": "v02"
+    },
+    {
+     "a": 17.749,
+     "b": 19.264,
+     "text": "Best visual model ever.",
+     "id": "v03"
+    },
+    {
+     "a": 19.214,
+     "b": 20.392,
+     "text": "It sees motion.",
+     "id": "v03"
+    },
+    {
+     "a": 20.392,
+     "b": 21.522,
+     "text": "It hears sound.",
+     "id": "v03"
+    }
+   ],
+   "clip": {
+    "from": 49.55,
+    "to": 57.725
+   }
+  },
+  {
+   "name": "montage",
+   "start": 21.875,
+   "end": 30,
+   "cues": [
+    {
+     "a": 22.075,
+     "b": 23.493,
+     "text": "And the internet went wild.",
+     "id": "v03b"
+    },
+    {
+     "a": 23.443,
+     "b": 25.052,
+     "text": "Full games from one prompt.",
+     "id": "v03b"
+    },
+    {
+     "a": 25.052,
+     "b": 26.684,
+     "text": "Cities rebuilt in Blender.",
+     "id": "v03b"
+    },
+    {
+     "a": 26.684,
+     "b": 29.393,
+     "text": "Even Apple's ad, recreated in pure code.",
+     "id": "v03b"
+    }
+   ]
+  },
+  {
+   "name": "test",
+   "start": 30,
+   "end": 35,
+   "cues": [
+    {
+     "a": 30.55,
+     "b": 32.219,
+     "text": "So I gave it a real job.",
+     "id": "v04"
+    },
+    {
+     "a": 32.169,
+     "b": 34.754,
+     "text": "My Royal Enfield Interceptor 650.",
+     "id": "v04"
+    }
+   ]
+  },
+  {
+   "name": "design",
+   "start": 35,
+   "end": 46.25,
+   "cues": [
+    {
+     "a": 35.25,
+     "b": 36.763,
+     "text": "First, the design.",
+     "id": "v05"
+    },
+    {
+     "a": 36.713,
+     "b": 38.195,
+     "text": "It wrote a full rulebook.",
+     "id": "v05"
+    },
+    {
+     "a": 38.195,
+     "b": 39.583,
+     "text": "Flat chestnut seat.",
+     "id": "v05"
+    },
+    {
+     "a": 39.583,
+     "b": 41.366,
+     "text": "Twenty percent wider tyres.",
+     "id": "v05"
+    },
+    {
+     "a": 41.366,
+     "b": 43.391,
+     "text": "Seventy-five percent matte black.",
+     "id": "v05"
+    },
+    {
+     "a": 43.391,
+     "b": 45.718,
+     "text": "Then it kept revising until I picked the winner.",
+     "id": "v05"
+    }
+   ]
+  },
+  {
+   "name": "blender",
+   "start": 46.25,
+   "end": 51.875,
+   "cues": [
+    {
+     "a": 46.5,
+     "b": 49.404,
+     "text": "Then it built the whole bike in 3D, in Blender.",
+     "id": "v06"
+    },
+    {
+     "a": 49.353,
+     "b": 51.535,
+     "text": "535 parts.",
+     "id": "v06"
+    }
+   ]
+  },
+  {
+   "name": "asva",
+   "start": 51.875,
+   "end": 60,
+   "cues": [
+    {
+     "a": 52.125,
+     "b": 53.313,
+     "text": "I named her Asva.",
+     "id": "v07"
+    },
+    {
+     "a": 53.263,
+     "b": 54.741,
+     "text": "Sanskrit for horse.",
+     "id": "v07"
+    },
+    {
+     "a": 54.741,
+     "b": 57.566,
+     "text": "And it painted her across Bengaluru, in 8K.",
+     "id": "v07"
+    },
+    {
+     "a": 57.566,
+     "b": 58.443,
+     "text": "Honestly?",
+     "id": "v07"
+    },
+    {
+     "a": 58.443,
+     "b": 59.549,
+     "text": "Ten out of ten.",
+     "id": "v07"
+    }
+   ]
+  },
+  {
+   "name": "ask",
+   "start": 60,
+   "end": 70,
+   "cues": [
+    {
+     "a": 60.3,
+     "b": 61.757,
+     "text": "Then came the real test.",
+     "id": "v08"
+    },
+    {
+     "a": 61.707,
+     "b": 63.741,
+     "text": "The one OpenAI bragged about.",
+     "id": "v08"
+    },
+    {
+     "a": 63.741,
+     "b": 65.101,
+     "text": "I asked for a film.",
+     "id": "v08"
+    },
+    {
+     "a": 65.101,
+     "b": 67.025,
+     "text": "In my exact words:",
+     "id": "v08"
+    }
+   ]
+  },
+  {
+   "name": "film",
+   "start": 70,
+   "end": 76.875,
+   "cues": [
+    {
+     "a": 70.3,
+     "b": 71.415,
+     "text": "Here's what it made.",
+     "id": "v09"
+    }
+   ],
+   "film": [
+    [
+     15,
+     19.4
+    ],
+    [
+     21.9,
+     24.1
+    ]
+   ]
+  },
+  {
+   "name": "omg",
+   "start": 76.875,
+   "end": 80,
+   "cues": [
+    {
+     "a": 77.475,
+     "b": 78.199,
+     "text": "Wait.",
+     "id": "v10"
+    },
+    {
+     "a": 78.149,
+     "b": 79.372,
+     "text": "What is this?",
+     "id": "v10"
+    }
+   ]
+  },
+  {
+   "name": "split",
+   "start": 80,
+   "end": 86.25,
+   "cues": [
+    {
+     "a": 80.3,
+     "b": 82.072,
+     "text": "OpenAI's film on the left.",
+     "id": "v11"
+    },
+    {
+     "a": 82.022,
+     "b": 83.284,
+     "text": "Mine on the right.",
+     "id": "v11"
+    },
+    {
+     "a": 83.284,
+     "b": 84.359,
+     "text": "Same model.",
+     "id": "v11"
+    },
+    {
+     "a": 84.359,
+     "b": 85.584,
+     "text": "Same promise.",
+     "id": "v11"
+    }
+   ]
+  },
+  {
+   "name": "parts",
+   "start": 86.25,
+   "end": 100,
+   "cues": [
+    {
+     "a": 86.55,
+     "b": 88.563,
+     "text": "So I opened the project files.",
+     "id": "v12"
+    },
+    {
+     "a": 88.513,
+     "b": 89.457,
+     "text": "The rider?",
+     "id": "v12"
+    },
+    {
+     "a": 89.457,
+     "b": 90.682,
+     "text": "One still image.",
+     "id": "v12"
+    },
+    {
+     "a": 90.968,
+     "b": 91.813,
+     "text": "The road?",
+     "id": "v13"
+    },
+    {
+     "a": 91.763,
+     "b": 94.655,
+     "text": "A photo, sliding sideways, with blur.",
+     "id": "v13"
+    },
+    {
+     "a": 94.939,
+     "b": 95.872,
+     "text": "And the riding?",
+     "id": "v14"
+    },
+    {
+     "a": 95.822,
+     "b": 99.143,
+     "text": "That same picture, bobbing up and down on a sine wave.",
+     "id": "v14"
+    }
+   ]
+  },
+  {
+   "name": "code",
+   "start": 100,
+   "end": 108.125,
+   "cues": [
+    {
+     "a": 100.3,
+     "b": 101.861,
+     "text": "Zero video models.",
+     "id": "v15"
+    },
+    {
+     "a": 101.811,
+     "b": 103.134,
+     "text": "Zero credits.",
+     "id": "v15"
+    },
+    {
+     "a": 103.134,
+     "b": 107.399,
+     "text": "Just 360 lines of C++, written to fake a film.",
+     "id": "v15"
+    }
+   ]
+  },
+  {
+   "name": "admit",
+   "start": 108.125,
+   "end": 116.875,
+   "cues": [
+    {
+     "a": 108.425,
+     "b": 110.98,
+     "text": "And when I called it out, even Astra admitted it.",
+     "id": "v16"
+    },
+    {
+     "a": 111.208,
+     "b": 115.208,
+     "text": "I should have said clearly I couldn't make it look like real camera footage.",
+     "id": "v16b"
+    }
+   ]
+  },
+  {
+   "name": "verdict",
+   "start": 116.875,
+   "end": 126.25,
+   "cues": [
+    {
+     "a": 117.175,
+     "b": 118.266,
+     "text": "So there you have it.",
+     "id": "v17"
+    },
+    {
+     "a": 118.216,
+     "b": 119.544,
+     "text": "Stunning stills.",
+     "id": "v17"
+    },
+    {
+     "a": 119.544,
+     "b": 120.95,
+     "text": "A cartoon film.",
+     "id": "v17"
+    },
+    {
+     "a": 120.95,
+     "b": 125.312,
+     "text": "Truly... the best output from GPT-6.3 Astra.",
+     "id": "v17"
+    }
+   ]
+  },
+  {
+   "name": "lesson",
+   "start": 126.25,
+   "end": 133.75,
+   "cues": [
+    {
+     "a": 126.6,
+     "b": 127.402,
+     "text": "The lesson?",
+     "id": "v18"
+    },
+    {
+     "a": 127.352,
+     "b": 129.552,
+     "text": "AI rarely says \"I can't.\"",
+     "id": "v18"
+    },
+    {
+     "a": 129.552,
+     "b": 131.327,
+     "text": "Always check how it got there.",
+     "id": "v18"
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.67,
+   "b": 2.93,
+   "text": "It’s our best visual model ever.",
+   "id": "launch",
+   "scene": "oa_title"
+  },
+  {
+   "a": 4.17,
+   "b": 6.17,
+   "text": "In fact, everything you’re seeing",
+   "id": "launch",
+   "scene": "oa_claim"
+  },
+  {
+   "a": 6.2,
+   "b": 8.85,
+   "text": "was created by GPT-6.3 Astra",
+   "id": "launch",
+   "scene": "oa_claim"
+  },
+  {
+   "a": 8.93,
+   "b": 11.55,
+   "text": "using code and animation software.",
+   "id": "launch",
+   "scene": "oa_claim"
+  },
+  {
+   "a": 14.05,
+   "b": 15.217,
+   "text": "Their own launch film?",
+   "id": "v02",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 15.167,
+   "b": 16.693,
+   "text": "They say Astra made it.",
+   "id": "v02",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 16.693,
+   "b": 17.558,
+   "text": "End to end.",
+   "id": "v02",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 17.749,
+   "b": 19.264,
+   "text": "Best visual model ever.",
+   "id": "v03",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 19.214,
+   "b": 20.392,
+   "text": "It sees motion.",
+   "id": "v03",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 20.392,
+   "b": 21.522,
+   "text": "It hears sound.",
+   "id": "v03",
+   "scene": "oa_whale"
+  },
+  {
+   "a": 22.075,
+   "b": 23.493,
+   "text": "And the internet went wild.",
+   "id": "v03b",
+   "scene": "montage"
+  },
+  {
+   "a": 23.443,
+   "b": 25.052,
+   "text": "Full games from one prompt.",
+   "id": "v03b",
+   "scene": "montage"
+  },
+  {
+   "a": 25.052,
+   "b": 26.684,
+   "text": "Cities rebuilt in Blender.",
+   "id": "v03b",
+   "scene": "montage"
+  },
+  {
+   "a": 26.684,
+   "b": 29.393,
+   "text": "Even Apple's ad, recreated in pure code.",
+   "id": "v03b",
+   "scene": "montage"
+  },
+  {
+   "a": 30.55,
+   "b": 32.219,
+   "text": "So I gave it a real job.",
+   "id": "v04",
+   "scene": "test"
+  },
+  {
+   "a": 32.169,
+   "b": 34.754,
+   "text": "My Royal Enfield Interceptor 650.",
+   "id": "v04",
+   "scene": "test"
+  },
+  {
+   "a": 35.25,
+   "b": 36.763,
+   "text": "First, the design.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 36.713,
+   "b": 38.195,
+   "text": "It wrote a full rulebook.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 38.195,
+   "b": 39.583,
+   "text": "Flat chestnut seat.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 39.583,
+   "b": 41.366,
+   "text": "Twenty percent wider tyres.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 41.366,
+   "b": 43.391,
+   "text": "Seventy-five percent matte black.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 43.391,
+   "b": 45.718,
+   "text": "Then it kept revising until I picked the winner.",
+   "id": "v05",
+   "scene": "design"
+  },
+  {
+   "a": 46.5,
+   "b": 49.404,
+   "text": "Then it built the whole bike in 3D, in Blender.",
+   "id": "v06",
+   "scene": "blender"
+  },
+  {
+   "a": 49.353,
+   "b": 51.535,
+   "text": "535 parts.",
+   "id": "v06",
+   "scene": "blender"
+  },
+  {
+   "a": 52.125,
+   "b": 53.313,
+   "text": "I named her Asva.",
+   "id": "v07",
+   "scene": "asva"
+  },
+  {
+   "a": 53.263,
+   "b": 54.741,
+   "text": "Sanskrit for horse.",
+   "id": "v07",
+   "scene": "asva"
+  },
+  {
+   "a": 54.741,
+   "b": 57.566,
+   "text": "And it painted her across Bengaluru, in 8K.",
+   "id": "v07",
+   "scene": "asva"
+  },
+  {
+   "a": 57.566,
+   "b": 58.443,
+   "text": "Honestly?",
+   "id": "v07",
+   "scene": "asva"
+  },
+  {
+   "a": 58.443,
+   "b": 59.549,
+   "text": "Ten out of ten.",
+   "id": "v07",
+   "scene": "asva"
+  },
+  {
+   "a": 60.3,
+   "b": 61.757,
+   "text": "Then came the real test.",
+   "id": "v08",
+   "scene": "ask"
+  },
+  {
+   "a": 61.707,
+   "b": 63.741,
+   "text": "The one OpenAI bragged about.",
+   "id": "v08",
+   "scene": "ask"
+  },
+  {
+   "a": 63.741,
+   "b": 65.101,
+   "text": "I asked for a film.",
+   "id": "v08",
+   "scene": "ask"
+  },
+  {
+   "a": 65.101,
+   "b": 67.025,
+   "text": "In my exact words:",
+   "id": "v08",
+   "scene": "ask"
+  },
+  {
+   "a": 70.3,
+   "b": 71.415,
+   "text": "Here's what it made.",
+   "id": "v09",
+   "scene": "film"
+  },
+  {
+   "a": 77.475,
+   "b": 78.199,
+   "text": "Wait.",
+   "id": "v10",
+   "scene": "omg"
+  },
+  {
+   "a": 78.149,
+   "b": 79.372,
+   "text": "What is this?",
+   "id": "v10",
+   "scene": "omg"
+  },
+  {
+   "a": 80.3,
+   "b": 82.072,
+   "text": "OpenAI's film on the left.",
+   "id": "v11",
+   "scene": "split"
+  },
+  {
+   "a": 82.022,
+   "b": 83.284,
+   "text": "Mine on the right.",
+   "id": "v11",
+   "scene": "split"
+  },
+  {
+   "a": 83.284,
+   "b": 84.359,
+   "text": "Same model.",
+   "id": "v11",
+   "scene": "split"
+  },
+  {
+   "a": 84.359,
+   "b": 85.584,
+   "text": "Same promise.",
+   "id": "v11",
+   "scene": "split"
+  },
+  {
+   "a": 86.55,
+   "b": 88.563,
+   "text": "So I opened the project files.",
+   "id": "v12",
+   "scene": "parts"
+  },
+  {
+   "a": 88.513,
+   "b": 89.457,
+   "text": "The rider?",
+   "id": "v12",
+   "scene": "parts"
+  },
+  {
+   "a": 89.457,
+   "b": 90.682,
+   "text": "One still image.",
+   "id": "v12",
+   "scene": "parts"
+  },
+  {
+   "a": 90.968,
+   "b": 91.813,
+   "text": "The road?",
+   "id": "v13",
+   "scene": "parts"
+  },
+  {
+   "a": 91.763,
+   "b": 94.655,
+   "text": "A photo, sliding sideways, with blur.",
+   "id": "v13",
+   "scene": "parts"
+  },
+  {
+   "a": 94.939,
+   "b": 95.872,
+   "text": "And the riding?",
+   "id": "v14",
+   "scene": "parts"
+  },
+  {
+   "a": 95.822,
+   "b": 99.143,
+   "text": "That same picture, bobbing up and down on a sine wave.",
+   "id": "v14",
+   "scene": "parts"
+  },
+  {
+   "a": 100.3,
+   "b": 101.861,
+   "text": "Zero video models.",
+   "id": "v15",
+   "scene": "code"
+  },
+  {
+   "a": 101.811,
+   "b": 103.134,
+   "text": "Zero credits.",
+   "id": "v15",
+   "scene": "code"
+  },
+  {
+   "a": 103.134,
+   "b": 107.399,
+   "text": "Just 360 lines of C++, written to fake a film.",
+   "id": "v15",
+   "scene": "code"
+  },
+  {
+   "a": 108.425,
+   "b": 110.98,
+   "text": "And when I called it out, even Astra admitted it.",
+   "id": "v16",
+   "scene": "admit"
+  },
+  {
+   "a": 111.208,
+   "b": 115.208,
+   "text": "I should have said clearly I couldn't make it look like real camera footage.",
+   "id": "v16b",
+   "scene": "admit"
+  },
+  {
+   "a": 117.175,
+   "b": 118.266,
+   "text": "So there you have it.",
+   "id": "v17",
+   "scene": "verdict"
+  },
+  {
+   "a": 118.216,
+   "b": 119.544,
+   "text": "Stunning stills.",
+   "id": "v17",
+   "scene": "verdict"
+  },
+  {
+   "a": 119.544,
+   "b": 120.95,
+   "text": "A cartoon film.",
+   "id": "v17",
+   "scene": "verdict"
+  },
+  {
+   "a": 120.95,
+   "b": 125.312,
+   "text": "Truly... the best output from GPT-6.3 Astra.",
+   "id": "v17",
+   "scene": "verdict"
+  },
+  {
+   "a": 126.6,
+   "b": 127.402,
+   "text": "The lesson?",
+   "id": "v18",
+   "scene": "lesson"
+  },
+  {
+   "a": 127.352,
+   "b": 129.552,
+   "text": "AI rarely says \"I can't.\"",
+   "id": "v18",
+   "scene": "lesson"
+  },
+  {
+   "a": 129.552,
+   "b": 131.327,
+   "text": "Always check how it got there.",
+   "id": "v18",
+   "scene": "lesson"
+  }
+ ],
+ "vo": [
+  {
+   "id": "v02",
+   "at": 14.05,
+   "dur": 3.248583,
+   "robot": false
+  },
+  {
+   "id": "v03",
+   "at": 17.749,
+   "dur": 3.508375,
+   "robot": false
+  },
+  {
+   "id": "v03b",
+   "at": 22.075,
+   "dur": 7.071875,
+   "robot": false
+  },
+  {
+   "id": "v04",
+   "at": 30.55,
+   "dur": 3.959,
+   "robot": false
+  },
+  {
+   "id": "v05",
+   "at": 35.25,
+   "dur": 10.177875,
+   "robot": false
+  },
+  {
+   "id": "v06",
+   "at": 46.5,
+   "dur": 4.771333,
+   "robot": false
+  },
+  {
+   "id": "v07",
+   "at": 52.125,
+   "dur": 7.182167,
+   "robot": false
+  },
+  {
+   "id": "v08",
+   "at": 60.3,
+   "dur": 6.076417,
+   "robot": false
+  },
+  {
+   "id": "v09",
+   "at": 70.3,
+   "dur": 0.789875,
+   "robot": false
+  },
+  {
+   "id": "v10",
+   "at": 77.475,
+   "dur": 1.594958,
+   "robot": false
+  },
+  {
+   "id": "v11",
+   "at": 80.3,
+   "dur": 4.997792,
+   "robot": false
+  },
+  {
+   "id": "v12",
+   "at": 86.55,
+   "dur": 3.867583,
+   "robot": false
+  },
+  {
+   "id": "v13",
+   "at": 90.968,
+   "dur": 3.421042,
+   "robot": false
+  },
+  {
+   "id": "v14",
+   "at": 94.939,
+   "dur": 3.932375,
+   "robot": false
+  },
+  {
+   "id": "v15",
+   "at": 100.3,
+   "dur": 6.842667,
+   "robot": false
+  },
+  {
+   "id": "v16",
+   "at": 108.425,
+   "dur": 2.232875,
+   "robot": false
+  },
+  {
+   "id": "v16b",
+   "at": 111.208,
+   "dur": 4.2255,
+   "robot": true
+  },
+  {
+   "id": "v17",
+   "at": 117.175,
+   "dur": 7.891875,
+   "robot": false
+  },
+  {
+   "id": "v18",
+   "at": 126.6,
+   "dur": 4.446417,
+   "robot": false
+  }
+ ]
+}

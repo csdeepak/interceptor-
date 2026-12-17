@@ -1,0 +1,135 @@
+
+// place a stereo (or mono) buffer at time t0, optional source range and gain, with short edge fades
+function place(track, buf, t0, from = 0, len = Infinity, gain = 1, fade = 0.03) {
+  const s0 = Math.round(t0 * R), f0 = Math.round(from * R), n = Math.min(buf[0].length - f0, Math.round(len * R)), fz = Math.max(1, Math.round(fade * R));
+  for (let i = 0; i < n && s0 + i < N; i++) {
+    if (s0 + i < 0) continue;
+    const g = gain * Math.min(1, i / fz, (n - i) / fz);
+    track[0][s0 + i] += buf[0][f0 + i] * g; track[1][s0 + i] += (buf[1] || buf[0])[f0 + i] * g;
+  }
+}
+const music = stereo(), send = stereo();
+
+// ---------- OpenAI's own audio under their clips ----------
+const oaAudio = 'used';
+place(music, readWav(path.join(W, 'oa', 'launch.wav')), 0, 0, sc('oa_whale').start, +process.env.OA_GAIN || 1.16, 0.10);
+
+// ---------- F#m intro under the promises (oa_whale) ----------
+// runs under the promises and the montage
+const ow = { start: sc('oa_whale').start, end: (sc('montage') || sc('oa_whale')).end }, mont = sc('montage');
+function pad(t0, t1, notes, gain) {
+  const len = t1 - t0 + 1.2;
+  for (const m of notes) for (const det of [-0.07, 0, 0.07]) {
+    const osc = polySaw(hz(m + det)), lp1 = onePoleLP(900), lp2 = onePoleLP(1300), pan = noise() * 0.6;
+    add(music, t0, len, pan, (t) => lp2(lp1(osc())) * Math.min(1, t / 0.7) * (t > t1 - t0 ? Math.max(0, 1 - (t - (t1 - t0)) / 1.2) : 1) * gain, send, 0.6);
+  }
+}
+function bell(t0, m, amp, pan) { const f = hz(m); add(music, t0, 2.2, pan, (t) => (Math.sin(TAU * f * t) * Math.exp(-t * 2.2) + 0.35 * Math.sin(TAU * f * 2.76 * t) * Math.exp(-t * 5) + 0.12 * Math.sin(TAU * f * 5.4 * t) * Math.exp(-t * 9)) * Math.min(1, t / 0.003) * amp, send, 0.7); }
+function boom(t0, amp) { const lp = onePoleLP(140); add(music, t0, 1.8, 0, (t) => (Math.sin(TAU * (38 + 55 * Math.exp(-t * 7)) * t) * Math.exp(-t * 2.4) + lp(noise()) * Math.exp(-t * 14) * 0.6) * amp, send, 0.3); }
+function riser(tEnd, len, amp) { const bp = biquadBP(400, 1.4); add(music, tEnd - len, len, 0, (t) => { const u = t / len; bp.set(400 + 5200 * u * u); return bp(noise()) * u * u * amp * Math.min(1, (len - t) / 0.06); }, send, 0.4); }
+{
+  const FM = [[42, 49, 54, 57, 61, 64, 68], 30], DM = [[38, 45, 50, 54, 57, 61], 26], EM = [[40, 47, 52, 56, 59, 64], 28];
+  const prog = [FM, DM, EM, FM, DM, EM, FM];
+  const ch = [];
+  for (let k = 0, t = ow.start; t < ow.end - 1e-6; k++, t += 2.5) ch.push([t, Math.min(t + 2.5, ow.end), prog[k % prog.length][0], prog[k % prog.length][1]]);
+  // the montage gets a lift: extra 16th-note hats
+  if (mont) for (let t = mont.start; t < mont.end - 1.25; t += B / 4) { const hp = onePoleHP(8000); add(music, t, 0.04, (rnd() - 0.5) * 0.6, (x) => hp(noise()) * Math.exp(-x * 90) * 0.07); }
+  if (mont) boom(mont.start, 0.7);
+  for (const [a, b, notes] of ch) pad(a, b, notes, 0.036);
+  for (const [a, b, notes, root] of ch) for (let t = a; t < Math.min(b, ow.end - 1.25) - 1e-6; t += B / 2) {
+    const k = Math.round((t - ow.start) / (B / 2)), osc = polySaw(hz(root + 12)), lp = onePoleLP(380), fs_ = hz(root);
+    add(music, t, 0.32, 0, (x) => (lp(osc()) * 0.55 + Math.sin(TAU * fs_ * x) * 0.8) * Math.exp(-x * 9) * Math.min(1, x / 0.004) * 0.38);
+    if (k % 2) { const hp = onePoleHP(7000); add(music, t, 0.06, 0.25, (x) => hp(noise()) * Math.exp(-x * 70) * 0.12); }
+    const arp = notes.slice(2).concat(notes.slice(2).map((n) => n + 12)); bell(t, arp[k % arp.length] + 12, 0.064, ((k % 4) - 1.5) / 2.5);
+  }
+  boom(ow.start, 0.8); riser(ow.end, 1.8, 0.5);
+}
+
+// ---------- Astra's own score for the 30-second "what it nailed" act ----------
+const score = readWav(path.join(WORK, 'asva-score.wav')), engine = readWav(path.join(WORK, 'asva-engine.wav'));
+const act2 = sc('test').start, act2len = sc('ask').start - act2;
+place(music, score, act2, 0, act2len + 0.4, 0.72, 0.04);
+
+// ---------- the ask: ticking build ----------
+{
+  const s = sc('ask');
+  for (let t = s.start; t < s.end - 0.01; t += B) { const hp = onePoleHP(2500), k = Math.round((t - s.start) / B); add(music, t, 0.08, k % 2 ? 0.3 : -0.3, (x) => hp(noise()) * Math.exp(-x * 60) * (0.10 + 0.05 * (t - s.start) / (s.end - s.start))); }
+  const f = hz(30); add(music, s.start, s.end - s.start, 0, (t) => Math.sin(TAU * f * t) * Math.min(1, t / 1.5) * 0.12);
+  pad(s.start, s.end - 0.3, [42, 49, 57], 0.014);
+  riser(s.end, 2.2, 0.55);
+  // typing clicks under the typed prompt
+  const q0 = cue('ask', 3) + 1.3, Q = 48;
+  for (let i = 0; i < Q; i++) { const hp = onePoleHP(3000); add(music, q0 + i * 1.7 / Q, 0.03, (rnd() - 0.5) * 0.6, (x) => hp(noise()) * Math.exp(-x * 220) * 0.10); }
+}
+
+// ---------- the film: its own score + synthetic engine, same cut points ----------
+const film = sc('film');
+{
+  let t = film.start;
+  for (const [i, [a, b]] of film.film.entries()) {
+    // Leave enough source sound for the freeze and the decelerating playback head.
+    const len = i === film.film.length-1 ? film.end - t + 0.35 : b - a;
+    place(music, score, t, a, len, 0.5, 0.02);
+    place(music, engine, t, a, len, 0.38, 0.02);
+    t += b - a;
+  }
+}
+
+// ---------- tape stop on "Wait." ----------
+const T0 = sc('omg').start, D = 0.75;
+{
+  const src = [Float32Array.from(music[0]), Float32Array.from(music[1])];
+  let pos = T0 * R;
+  const end = Math.round((T0 + D) * R);
+  for (let i = Math.round(T0 * R); i < end; i++) {
+    const u = (i / R - T0) / D, rate = Math.pow(1 - u, 1.6), amp = Math.pow(1 - u, 0.6), k = Math.floor(pos), fr = pos - k;
+    for (let c = 0; c < 2; c++) music[c][i] = (src[c][k] * (1 - fr) + src[c][k + 1] * fr) * amp;
+    pos += rate;
+  }
+  for (let i = end; i < N; i++) { music[0][i] = 0; music[1][i] = 0; }
+}
+
+// ---------- the admit scene: keyboard clicks while the reply types out ----------
+{
+  const v = TL.vo.find((x) => x.id === 'v16b'), n = 104, dur = v.dur;
+  for (let i = 0; i < n; i += 2) { const hp = onePoleHP(3200); add(music, v.at + i * dur / n, 0.03, (rnd() - 0.5) * 0.5, (x) => hp(noise()) * Math.exp(-x * 240) * 0.06); }
+}
+
+// ---------- whooshes on scene changes ----------
+function whoosh(tc, amp) { const len = 0.7, bp = biquadBP(500, 1.1); add(music, tc - 0.45, len, 0, (t) => { const u = t / len; bp.set(350 + 2600 * Math.sin(Math.PI * u)); return bp(noise()) * Math.sin(Math.PI * u) ** 2 * amp; }, send, 0.5); }
+for (const n of ['test', 'blender', 'asva', 'ask', 'film', 'split', 'parts', 'code', 'admit', 'verdict']) whoosh(sc(n).start, n === 'film' ? 0.22 : 0.12);
+const rev = freeverb(send, 0.86, 0.35);
+for (let c = 0; c < 2; c++) for (let i = 0; i < N; i++) music[c][i] += rev[c][i];
+
+// ---------- heartbreak track: enters on "What is this?", kick lands on the teardown ----------
+const bgm = stereo();
+const bgmStart = cue('omg', 1) - 0.15, KICK = 10.415;
+const userBgm = path.join(W, 'bgm-user.wav');
+const bgmOffset = process.env.BGM_OFFSET != null ? +process.env.BGM_OFFSET : KICK - (sc('parts').start - bgmStart);
+if (fs.existsSync(userBgm)) place(bgm, readWav(userBgm), bgmStart, Math.max(0, bgmOffset), TOTAL - bgmStart, +process.env.BGM_GAIN || 0.22, 0.02);
+{ const a = Math.round(bgmStart * R), fi = 0.6 * R, fo = 3.0 * R; for (let i = 0; i < N; i++) { let g = i < a ? 0 : Math.min(1, (i - a) / fi); g *= Math.min(1, (N - i) / fo); bgm[0][i] *= g; bgm[1][i] *= g; } }
+
+// ---------- voice ----------
+const vo = stereo(), voActive = [];
+for (const v of TL.vo) {
+  const buf = readWav(path.join(W, `vo2/${v.id}.wav`))[0], at = Math.round(v.at * R), g = v.robot ? 0.9 : 1;
+  for (let i = 0; i < buf.length && at + i < N; i++) { vo[0][at + i] += buf[i] * g; vo[1][at + i] += buf[i] * g; }
+  voActive.push([v.at, v.at + buf.length / R]);
+}
+
+// ---------- mix with ducking under the voice ----------
+const duck = new Float32Array(N);
+{
+  const target = new Float32Array(N).fill(1);
+  for (const [a, b] of voActive) for (let i = Math.max(0, Math.round((a - 0.12) * R)); i < Math.min(N, Math.round((b + 0.2) * R)); i++) target[i] = 0.36;
+  let g = 1; const att = 1 - Math.exp(-1 / (0.06 * R)), rel = 1 - Math.exp(-1 / (0.35 * R));
+  for (let i = 0; i < N; i++) { g += (target[i] - g) * (target[i] < g ? att : rel); duck[i] = g; }
+}
+const G = { music: 0.85, bgm: 1.8, vo: 1.25 };
+const mix = stereo();
+for (let c = 0; c < 2; c++) for (let i = 0; i < N; i++) mix[c][i] = music[c][i] * G.music * duck[i] + bgm[c][i] * G.bgm * Math.max(duck[i], 0.45) + vo[c][i] * G.vo;
+const out = path.join(W, 'audio2');
+fs.mkdirSync(out, { recursive: true });
+writeWav(path.join(out, 'music.wav'), music); writeWav(path.join(out, 'bgm.wav'), bgm); writeWav(path.join(out, 'vo.wav'), vo); writeWav(path.join(out, 'mix.wav'), mix);
+let peak = 0; for (const c of mix) for (const v of c) peak = Math.max(peak, Math.abs(v));
+console.log('openai audio:', oaAudio, '| bgm starts', bgmStart.toFixed(2), 'offset', bgmOffset.toFixed(3), '-> kick at', (bgmStart + KICK - bgmOffset).toFixed(2), '| tape stop', T0, '| peak', peak.toFixed(3), '| seconds', TOTAL.toFixed(2));
