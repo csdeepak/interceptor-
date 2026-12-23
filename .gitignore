@@ -1,0 +1,41 @@
+# These stay on the original laptop. Copy them by hand if you need them elsewhere.
+
+# Not part of the Interceptor 650 project
+LinkedIn-Post/skydive-opendive/
+
+# Over GitHub's 100 MB file limit (the same wallpapers are in Media/Asva-8K)
+Asva-2026-12-16/Media/Asva-Wallpapers-8K.zip
+
+# Screen recordings of other people's videos, and frames or audio taken from them
+youtube/
+LinkedIn-Post/*.mp4
+LinkedIn-Post/brag-output/work/oa/
+LinkedIn-Post/brag-output/work/clips/
+LinkedIn-Post/brag-output/work/review/
+Asva-2026-12-16/References/*.mp4
+Asva-2026-12-16/Reviews/Reference/
+Asva-2026-12-16/Reviews/Film/checkpass.jpg
+Asva-2026-12-16/Reviews/Film/final-check.jpg
+Asva-2026-12-16/Reviews/Film/sequence.jpg
+Asva-2026-12-16/Reviews/Film/f113.png
+Asva-2026-12-16/Reviews/Film/f185.png
+Asva-2026-12-16/Reviews/Film/f224.png
+Asva-2026-12-16/Reviews/Film/f236.png
+Asva-2026-12-16/Reviews/Audio/mix.mp3
+Asva-2026-12-16/Reviews/Audio/checksound.mp3
+Asva-2026-12-16/Production/work/asva-mix.wav
+
+# Finished videos that contain that footage or licensed music
+Asva-2026-12-16/Media/Asva.mp4
+LinkedIn-Post/brag-output/*.mp4
+LinkedIn-Post/brag-output/work/*.mp4
+LinkedIn-Post/brag-output/work/bgm-user.wav
+LinkedIn-Post/brag-output/work/audio/
+LinkedIn-Post/brag-output/work/audio2/
+
+# Rebuilt by the scripts
+LinkedIn-Post/brag-output/work/film/
+LinkedIn-Post/brag-output/work/film2/
+LinkedIn-Post/brag-output/work/stills/
+LinkedIn-Post/brag-output/work/stills2/
+node_modules/

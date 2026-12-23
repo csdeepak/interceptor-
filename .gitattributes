@@ -1,0 +1,2 @@
+# Keep files byte-for-byte so the SHA256SUMS lists still match.
+* -text
